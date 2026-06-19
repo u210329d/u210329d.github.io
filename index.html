@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replicut — AI-Driven CNC Digital Twin on LinuxCNC</title>
+<meta name="description" content="An AI-driven digital-twin platform for CNC machines. Retrofit aging machines with LinuxCNC, build a 3D digital twin, and let AI drive the pipeline from quoting to machining and monitoring.">
+<meta property="og:title" content="Replicut — AI-Driven CNC Digital Twin on LinuxCNC">
+<meta property="og:description" content="An AI-driven, LinuxCNC-based digital twin: AI assists planning, simulation, machining and monitoring.">
+<style>
+  :root{
+    --ink:#0B1F3A; --blue:#0B3D91; --accent:#1f6feb; --bg:#0b1424; --bg2:#0f1b30;
+    --card:#13223c; --line:#23344f; --txt:#e8eef7; --muted:#9fb0c8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+       background:var(--bg);color:var(--txt);line-height:1.7;}
+  a{color:var(--accent);}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px;}
+  header.hero{background:radial-gradient(1200px 500px at 70% -10%,#16345f 0%,var(--bg) 55%);
+       border-bottom:1px solid var(--line);padding:54px 0 46px;}
+  .hero .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:18px;}
+  .logo{height:56px;background:#f5f8ff;padding:10px 16px;border-radius:12px;
+        box-shadow:0 2px 14px rgba(0,0,0,.35);}
+  .hero h1{font-size:40px;margin:.2em 0 0;letter-spacing:-.5px;}
+  .hero .tag{font-size:19px;color:#cdd9ea;max-width:780px;margin:0;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .badge{font-size:12px;color:#bcd0ee;background:#15294a;border:1px solid var(--line);
+         border-radius:999px;padding:4px 11px;}
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#7fa0cf;margin:0 0 18px;}
+  .lead{font-size:17px;color:#d7e1f0;max-width:840px;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;}
+  .card h3{margin:.1em 0 .4em;font-size:16px;color:#eaf1fb;}
+  .card p{margin:0;color:var(--muted);font-size:14px;}
+  .card .ic{font-size:22px;}
+  .pipe{display:flex;flex-wrap:wrap;gap:8px;}
+  .step{flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--line);
+        border-radius:10px;padding:12px 10px;text-align:center;}
+  .step .n{font-size:11px;color:#5f7fae;letter-spacing:.05em;}
+  .step .t{font-weight:700;font-size:14px;margin-top:3px;}
+  .step .d{font-size:11px;color:var(--muted);margin-top:3px;}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:13px;color:#cfe0f7;background:#13223c;border:1px solid var(--line);
+        border-radius:6px;padding:6px 12px;}
+  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       padding:11px 20px;border-radius:8px;font-weight:700;}
+  footer{padding:28px 0;color:var(--muted);font-size:13px;}
+  @media(max-width:680px){.grid{grid-template-columns:1fr;}.hero h1{font-size:32px;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.svg" alt="Replicut">
+    <h1>Replicut</h1>
+    <p class="tag">An <b>AI-driven digital-twin</b> platform for CNC machines. Retrofit aging
+      machines with <b>LinuxCNC</b>, build a <b>3D digital twin</b>, and let <b>AI</b> drive
+      the loop from <b>quoting to machining and monitoring</b>.</p>
+    <div class="badge-row">
+      <span class="badge">AI-driven pipeline</span>
+      <span class="badge">LinuxCNC retrofit</span>
+      <span class="badge">3D digital twin</span>
+      <span class="badge">MTConnect monitoring</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Overview</h2>
+    <p class="lead">
+      Replicut brings idle or aging CNC machines back to life with a <b>LinuxCNC</b>-based
+      retrofit, and builds a <b>digital twin</b> from each machine's 3D model. Feed in a
+      part's 3D model and Replicut runs the full pipeline &mdash;
+      <b>quoting &rarr; simulation &amp; verification &rarr; machining &rarr; load-consistency
+      monitoring</b> &mdash; with <b>AI assisting planning and diagnosis</b> across the loop.
+      Multiple machines are managed independently in a single environment.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">🧩</div><h3>3D digital twin</h3>
+        <p>Generate a machine definition from its 3D model. Compose and visualize multiple
+           machines in 3D and check tool-path collisions.</p></div>
+      <div class="card"><div class="ic">🤖</div><h3>AI-driven automation</h3>
+        <p>3D model &rarr; feature recognition &rarr; process planning &rarr; G-code &rarr;
+           simulation &rarr; machining &rarr; monitoring, chained automatically &mdash; with
+           AI assisting planning and root-cause diagnosis.</p></div>
+      <div class="card"><div class="ic">🛠</div><h3>Machine commissioning</h3>
+        <p>Register a machine from its 3D model; semi-automatically set axis assignment,
+           travel limits and link offsets, then generate LinuxCNC INI/HAL.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>Monitoring (no retrofit needed)</h3>
+        <p>Monitor existing machines via <b>MTConnect</b> without modification &mdash;
+           availability, alarm history and tool life.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pipeline</h2>
+    <div class="pipe">
+      <div class="step"><div class="n">INPUT</div><div class="t">3D model</div><div class="d">part / machine</div></div>
+      <div class="step"><div class="n">PLAN</div><div class="t">Quote</div><div class="d">features &amp; planning</div></div>
+      <div class="step"><div class="n">VERIFY</div><div class="t">Simulation</div><div class="d">collision · load · tools</div></div>
+      <div class="step"><div class="n">RUN</div><div class="t">Machining</div><div class="d">real machine / VM</div></div>
+      <div class="step"><div class="n">WATCH</div><div class="t">Monitoring</div><div class="d">load match · OEE</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Built on open source</h2>
+    <div class="stack">
+      <span class="chip">LinuxCNC</span><span class="chip">EtherCAT</span>
+      <span class="chip">Three.js</span><span class="chip">FastAPI</span>
+      <span class="chip">Kestra</span><span class="chip">Grafana / Prometheus</span>
+      <span class="chip">NocoDB</span><span class="chip">PostgreSQL</span>
+      <span class="chip">trimesh / OpenCascade</span><span class="chip">Docker</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Status &amp; contact</h2>
+    <p class="lead">Currently in active development (prototype). For collaboration, a demo,
+      or any questions, please get in touch.</p>
+    <p style="margin-top:16px;">
+      <a class="cta" href="mailto:u210329d@gmail.com?subject=Replicut%20inquiry">📧 Contact</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Replicut — AI-driven CNC digital twin. Built on LinuxCNC and open source.</div>
+</footer>
+
+</body>
+</html>
