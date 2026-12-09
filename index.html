@@ -1,148 +1,770 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja" data-lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Replicut — AI-Driven CNC Digital Twin on LinuxCNC</title>
-<meta name="description" content="An AI-driven digital-twin platform for CNC machines. Retrofit aging machines with LinuxCNC, build a 3D digital twin, and let AI drive the pipeline from quoting to machining and monitoring.">
-<meta property="og:title" content="Replicut — AI-Driven CNC Digital Twin on LinuxCNC">
-<meta property="og:description" content="An AI-driven, LinuxCNC-based digital twin: AI assists planning, simulation, machining and monitoring.">
-<style>
-  :root{
-    --ink:#0B1F3A; --blue:#0B3D91; --accent:#1f6feb; --bg:#0b1424; --bg2:#0f1b30;
-    --card:#13223c; --line:#23344f; --txt:#e8eef7; --muted:#9fb0c8;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
-       background:var(--bg);color:var(--txt);line-height:1.7;}
-  a{color:var(--accent);}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 22px;}
-  header.hero{background:radial-gradient(1200px 500px at 70% -10%,#16345f 0%,var(--bg) 55%);
-       border-bottom:1px solid var(--line);padding:54px 0 46px;}
-  .hero .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:18px;}
-  .logo{height:56px;background:#f5f8ff;padding:10px 16px;border-radius:12px;
-        box-shadow:0 2px 14px rgba(0,0,0,.35);}
-  .hero h1{font-size:40px;margin:.2em 0 0;letter-spacing:-.5px;}
-  .hero .tag{font-size:19px;color:#cdd9ea;max-width:780px;margin:0;}
-  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
-  .badge{font-size:12px;color:#bcd0ee;background:#15294a;border:1px solid var(--line);
-         border-radius:999px;padding:4px 11px;}
-  section{padding:40px 0;border-bottom:1px solid var(--line);}
-  h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#7fa0cf;margin:0 0 18px;}
-  .lead{font-size:17px;color:#d7e1f0;max-width:840px;}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;}
-  .card h3{margin:.1em 0 .4em;font-size:16px;color:#eaf1fb;}
-  .card p{margin:0;color:var(--muted);font-size:14px;}
-  .card .ic{font-size:22px;}
-  .pipe{display:flex;flex-wrap:wrap;gap:8px;}
-  .step{flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--line);
-        border-radius:10px;padding:12px 10px;text-align:center;}
-  .step .n{font-size:11px;color:#5f7fae;letter-spacing:.05em;}
-  .step .t{font-weight:700;font-size:14px;margin-top:3px;}
-  .step .d{font-size:11px;color:var(--muted);margin-top:3px;}
-  .stack{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{font-size:13px;color:#cfe0f7;background:#13223c;border:1px solid var(--line);
-        border-radius:6px;padding:6px 12px;}
-  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
-       padding:11px 20px;border-radius:8px;font-weight:700;}
-  footer{padding:28px 0;color:var(--muted);font-size:13px;}
-  @media(max-width:680px){.grid{grid-template-columns:1fr;}.hero h1{font-size:32px;}}
-</style>
+<title>Self-Improving Autonomous CNC Machining Architecture | 自己改善する全自動加工システム</title>
+<meta name="description" content="Architecture for self-improving autonomous CNC job generation: STEP AP242 B-Rep input, ruled-surface-first CAPP & Open CASCADE CAM, real CNC simulator trajectory capture, OpenVDB quality gates, and a 3-layer CI/CD loop.">
+<meta property="og:title" content="Self-Improving Autonomous CNC Machining Architecture">
+<meta property="og:description" content="End-to-end CNC job generation from STEP B-Rep to real CNC simulator verification, OpenVDB quality gates, and Git-governed AI self-improvement.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <img class="logo" src="img/logo.svg" alt="Replicut">
-    <h1>Replicut</h1>
-    <p class="tag">An <b>AI-driven digital-twin</b> platform for CNC machines. Retrofit aging
-      machines with <b>LinuxCNC</b>, build a <b>3D digital twin</b>, and let <b>AI</b> drive
-      the loop from <b>quoting to machining and monitoring</b>.</p>
-    <div class="badge-row">
-      <span class="badge">AI-driven pipeline</span>
-      <span class="badge">LinuxCNC retrofit</span>
-      <span class="badge">3D digital twin</span>
-      <span class="badge">MTConnect monitoring</span>
+<header class="topbar" id="topbar">
+  <div class="container topbar-inner">
+    <a href="#top" class="brand" id="brand-link" aria-label="Home">
+      <img src="img/logo.svg" alt="3-axis origin gizmo" class="brand-mark">
+      <span class="brand-text">
+        <span class="lang-ja">Autonomous CNC Architecture</span>
+        <span class="lang-en">Autonomous CNC Architecture</span>
+      </span>
+    </a>
+
+    <nav class="topnav" id="topnav" aria-label="Primary Navigation">
+      <a href="#io-contract" id="nav-io">
+        <span class="lang-ja">入出力規格</span>
+        <span class="lang-en">I/O Standards</span>
+      </a>
+      <a href="#three-layer" id="nav-layers">
+        <span class="lang-ja">3層アーキテクチャ</span>
+        <span class="lang-en">3-Layer Loop</span>
+      </a>
+      <a href="#capp-cam" id="nav-capp">
+        <span class="lang-ja">線織面優先CAPP/CAM</span>
+        <span class="lang-en">Ruled-First CAM</span>
+      </a>
+      <a href="#verification" id="nav-gates">
+        <span class="lang-ja">実機相当検証・品質ゲート</span>
+        <span class="lang-en">Quality Gates</span>
+      </a>
+      <a href="#stack" id="nav-stack">
+        <span class="lang-ja">技術構成</span>
+        <span class="lang-en">Stack</span>
+      </a>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button type="button" class="lang-btn active" id="btn-lang-ja" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" class="lang-btn" id="btn-lang-en" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
 </header>
 
-<section>
-  <div class="wrap">
-    <h2>Overview</h2>
-    <p class="lead">
-      Replicut brings idle or aging CNC machines back to life with a <b>LinuxCNC</b>-based
-      retrofit, and builds a <b>digital twin</b> from each machine's 3D model. Feed in a
-      part's 3D model and Replicut runs the full pipeline &mdash;
-      <b>quoting &rarr; simulation &amp; verification &rarr; machining &rarr; load-consistency
-      monitoring</b> &mdash; with <b>AI assisting planning and diagnosis</b> across the loop.
-      Multiple machines are managed independently in a single environment.
-    </p>
-  </div>
-</section>
+<main id="top">
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">
+        <span class="lang-ja">SYSTEM ARCHITECTURE &amp; TECHNICAL OVERVIEW</span>
+        <span class="lang-en">SYSTEM ARCHITECTURE &amp; TECHNICAL OVERVIEW</span>
+      </p>
+      <h1>
+        <span class="lang-ja">自己改善する全自動加工システム<br><span class="h1-sub">デジタルツイン検証と3層CI/CDによる加工ジョブ自動生成アーキテクチャ</span></span>
+        <span class="lang-en">Self-Improving Autonomous CNC Job Generation<br><span class="h1-sub">Digital-Twin Verification &amp; 3-Layer CI/CD Architecture</span></span>
+      </h1>
+      <p class="hero-lead">
+        <span class="lang-ja">3D CAD（STEP ISO 10303-242）を入力として、<strong>線織面（Ruled Surface）優先の工程計画</strong>、<strong>独自 Open CASCADE B-Rep CAM</strong>、<strong>実CNCシミュレータによる動作軌跡捕捉</strong>、<strong>OpenVDB連続掃引による定量品質ゲート</strong>までを一気通貫で自動実行。さらに本番実行層とAI開発層をGit/CIで分離し、デグレードを防ぎながらソフトウェア自体が継続的に自己改善する個人技術検証アーキテクチャです。</span>
+        <span class="lang-en">An end-to-end architecture that ingests 3D CAD (STEP ISO 10303-242) and automates <strong>ruled-surface-first process planning</strong>, <strong>custom Open CASCADE B-Rep CAM</strong>, <strong>actual trajectory capture in an isolated CNC simulator</strong>, and <strong>OpenVDB volumetric quality gates</strong>—coupled with a Git-governed 3-layer CI/CD loop for regression-free autonomous self-improvement.</span>
+      </p>
 
-<section>
-  <div class="wrap">
-    <h2>What it does</h2>
-    <div class="grid">
-      <div class="card"><div class="ic">🧩</div><h3>3D digital twin</h3>
-        <p>Generate a machine definition from its 3D model. Compose and visualize multiple
-           machines in 3D and check tool-path collisions.</p></div>
-      <div class="card"><div class="ic">🤖</div><h3>AI-driven automation</h3>
-        <p>3D model &rarr; feature recognition &rarr; process planning &rarr; G-code &rarr;
-           simulation &rarr; machining &rarr; monitoring, chained automatically &mdash; with
-           AI assisting planning and root-cause diagnosis.</p></div>
-      <div class="card"><div class="ic">🛠</div><h3>Machine commissioning</h3>
-        <p>Register a machine from its 3D model; semi-automatically set axis assignment,
-           travel limits and link offsets, then generate LinuxCNC INI/HAL.</p></div>
-      <div class="card"><div class="ic">📈</div><h3>Monitoring (no retrofit needed)</h3>
-        <p>Monitor existing machines via <b>MTConnect</b> without modification &mdash;
-           availability, alarm history and tool life.</p></div>
+      <div class="hero-actions">
+        <a href="#three-layer" class="btn btn-primary" id="cta-explore-arch">
+          <span class="lang-ja">全体アーキテクチャを見る</span>
+          <span class="lang-en">Explore Architecture</span>
+        </a>
+        <a href="#contact" class="btn btn-secondary" id="cta-contact-top">
+          <span class="lang-ja">お問い合わせ</span>
+          <span class="lang-en">Contact</span>
+        </a>
+      </div>
+
+      <dl class="key-metrics">
+        <div class="metric-item">
+          <dt>
+            <span class="lang-ja">オープン標準準拠の入出力</span>
+            <span class="lang-en">Open-Standard I/O</span>
+          </dt>
+          <dd>ISO 10303-242 / 13399 → AP238</dd>
+        </div>
+        <div class="metric-item">
+          <dt>
+            <span class="lang-ja">幾何解析・経路生成</span>
+            <span class="lang-en">Geometry &amp; Toolpath</span>
+          </dt>
+          <dd>
+            <span class="lang-ja">B-Rep直接解析 ＋ 線織面側面優先</span>
+            <span class="lang-en">Exact B-Rep + Flank-First CAM</span>
+          </dd>
+        </div>
+        <div class="metric-item">
+          <dt>
+            <span class="lang-ja">検証ポリシー</span>
+            <span class="lang-en">Verification Policy</span>
+          </dt>
+          <dd>
+            <span class="lang-ja">自前パーサー禁止・実CNCシム捕捉必須</span>
+            <span class="lang-en">Real CNC Sim Capture + OpenVDB</span>
+          </dd>
+        </div>
+        <div class="metric-item">
+          <dt>
+            <span class="lang-ja">運用・改善モデル</span>
+            <span class="lang-en">Operations &amp; Evolution</span>
+          </dt>
+          <dd>
+            <span class="lang-ja">Layer 1 / Git・CI / Layer 2 分離</span>
+            <span class="lang-en">3-Layer Git Pull CD + Rollback</span>
+          </dd>
+        </div>
+      </dl>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
-    <h2>Pipeline</h2>
-    <div class="pipe">
-      <div class="step"><div class="n">INPUT</div><div class="t">3D model</div><div class="d">part / machine</div></div>
-      <div class="step"><div class="n">PLAN</div><div class="t">Quote</div><div class="d">features &amp; planning</div></div>
-      <div class="step"><div class="n">VERIFY</div><div class="t">Simulation</div><div class="d">collision · load · tools</div></div>
-      <div class="step"><div class="n">RUN</div><div class="t">Machining</div><div class="d">real machine / VM</div></div>
-      <div class="step"><div class="n">WATCH</div><div class="t">Monitoring</div><div class="d">load match · OEE</div></div>
+  <!-- ==================== 1. PURPOSE & I/O CONTRACT ==================== -->
+  <section id="io-contract" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <div>
+          <h2>
+            <span class="lang-ja">目的とオープン標準ベースの入出力設計</span>
+            <span class="lang-en">Objective &amp; Open-Standard I/O Contract</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-ja">特定のプロプライエタリ形式に閉じず、設計・機械・工具の標準データから検証済みの加工ジョブを生成します。</span>
+            <span class="lang-en">Designed around open international standards to transform part geometry, machine capability, and tool assemblies into verified machining jobs.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="io-flow">
+        <div class="io-inputs">
+          <div class="io-box">
+            <div class="io-tag">ISO 10303-242 (STEP AP242)</div>
+            <h3>
+              <span class="lang-ja">設計情報（3D B-Rep・PMI）</span>
+              <span class="lang-en">Design Geometry &amp; Semantic PMI</span>
+            </h3>
+            <p>
+              <span class="lang-ja">厳密なB-Rep曲面定義、寸法公差、データム基準を入力ゲートで正規化・整合検査。複数ソリッドは単一部品ジョブへ自動分割。</span>
+              <span class="lang-en">Exact B-Rep topology, dimensional tolerances, and datums validated at the input gate; multi-solid assemblies auto-split into individual jobs.</span>
+            </p>
+          </div>
+          <div class="io-box">
+            <div class="io-tag">Machine Backup &amp; Kinematics</div>
+            <h3>
+              <span class="lang-ja">CNC機械構成・バックアップ定義</span>
+              <span class="lang-en">Machine Configuration &amp; Kinematics</span>
+            </h3>
+            <p>
+              <span class="lang-ja">対応加工種別（ミル／旋削／3+2／同時5軸）、軸構成・ストローク可動域、主軸出力・回転数、ATCマガジン制約（ISO 14649-201準拠モデル）。</span>
+              <span class="lang-en">Supported processes (milling, turning, 3+2, 5-axis), kinematic chain, travel limits, spindle specs, and magazine capacity (ISO 14649-201 aligned).</span>
+            </p>
+          </div>
+          <div class="io-box">
+            <div class="io-tag">ISO 13399 / GTC</div>
+            <h3>
+              <span class="lang-ja">工具組立カタログ（刃・首・ホルダ）</span>
+              <span class="lang-en">Full Tool-Assembly Catalog</span>
+            </h3>
+            <p>
+              <span class="lang-ja">刃径（DC）だけでなく刃長・首下長（LU）・首径（DN）・ホルダ形状・突き出し長を上流の工程計画から組立単位で参照し、到達性と干渉を事前判定。</span>
+              <span class="lang-en">Evaluates complete assemblies—flute, neck clearance, shank, holder, and projection length—from upstream planning rather than cutter diameter alone.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="io-arrow" aria-hidden="true">
+          <span>→</span>
+        </div>
+
+        <div class="io-output">
+          <div class="io-tag io-tag-primary">Target Output Model</div>
+          <h3>
+            <span class="lang-ja">ISO 10303-238（STEP-NC）指向の検証済み加工ジョブ</span>
+            <span class="lang-en">Verified Machining Job (ISO 10303-238 Oriented)</span>
+          </h3>
+          <ul class="clean-list">
+            <li>
+              <span class="lang-ja"><strong>設計形状・公差との対応</strong>：フィーチャ／B-Rep担当領域と公差要件のトレース</span>
+              <span class="lang-en"><strong>Design-to-Path Traceability</strong>: Explicit link between B-Rep regions, tolerances, and operations</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>多段取り工程表（Workplan）</strong>：段取り方向・再把持（Re-grip）・工具組立割当・切削条件</span>
+              <span class="lang-en"><strong>Multi-Setup Workplan</strong>: Setup orientations, automatic re-gripping, tool assignments, and cutting feeds</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>検証済みNC＆捕捉証跡</strong>：段取り別NCプログラム、実CNCシム捕捉軌跡、3D再構成メッシュ、全品質ゲート判定スコア</span>
+              <span class="lang-en"><strong>Verified NC &amp; Digital Evidence</strong>: Per-setup NC code, captured simulator trajectory, reconstructed 3D mesh, and gate metrics</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Self-improvement conditions table -->
+      <div class="subcard">
+        <h3>
+          <span class="lang-ja">なぜ加工ジョブ生成システムは「自己改善」できるのか</span>
+          <span class="lang-en">Why Autonomous Self-Improvement Works in CNC Machining</span>
+        </h3>
+        <p class="subcard-desc">
+          <span class="lang-ja">ソフトウェアが自律的に品質を高め続けるには、ゲームAI（囲碁AI等）と同様に「完全情報性」「再現可能なシミュレーション」「定量的な合否判定」の3条件が揃っている必要があります。</span>
+          <span class="lang-en">Continuous autonomous software improvement requires three structural properties—complete observability, repeatable simulation, and objective pass/fail evaluation:</span>
+        </p>
+        <div class="table-wrap">
+          <table class="arch-table">
+            <thead>
+              <tr>
+                <th>
+                  <span class="lang-ja">成立条件</span>
+                  <span class="lang-en">Prerequisite</span>
+                </th>
+                <th>
+                  <span class="lang-ja">自己対局型ゲームAI（対比）</span>
+                  <span class="lang-en">Self-Play Game AI (Analogy)</span>
+                </th>
+                <th>
+                  <span class="lang-ja">本加工アーキテクチャでの実装</span>
+                  <span class="lang-en">Implementation in This Architecture</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>
+                    <span class="lang-ja">1. 完全情報性</span>
+                    <span class="lang-en">1. Complete Observability</span>
+                  </strong>
+                </td>
+                <td>
+                  <span class="lang-ja">盤面・ルール・合法手・対局履歴をすべて参照できる</span>
+                  <span class="lang-en">Full access to board state, rules, legal moves, and game history</span>
+                </td>
+                <td>
+                  <span class="lang-ja">STEP B-Rep形状、公差、機械キネマティクス、工具組立DB、全ソースコードと失敗証跡を参照可能</span>
+                  <span class="lang-en">Full access to exact STEP B-Rep, tolerances, machine kinematics, tool assemblies, source code, and failure traces</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>
+                    <span class="lang-ja">2. シミュレーション再現性</span>
+                    <span class="lang-en">2. Repeatable Simulation</span>
+                  </strong>
+                </td>
+                <td>
+                  <span class="lang-ja">同一ルール下で自己対局を何度でも高速に再実行できる</span>
+                  <span class="lang-en">Deterministic rules allow unlimited repeatable self-play rollouts</span>
+                </td>
+                <td>
+                  <span class="lang-ja">生成したNCを隔離VM内の実CNCシミュレータで実行し、実軸軌跡と加工後3D形状（OpenVDB）を決定論的に再現</span>
+                  <span class="lang-en">Executes generated NC in an isolated real CNC simulator to capture actual servo trajectories and reconstruct 3D stock via OpenVDB</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>
+                    <span class="lang-ja">3. 結果の定量判定可能性</span>
+                    <span class="lang-en">3. Quantitative Verifiability</span>
+                  </strong>
+                </td>
+                <td>
+                  <span class="lang-ja">勝敗という曖昧さのない結果を終了時に自動判定できる</span>
+                  <span class="lang-en">Unambiguous win/loss outcome evaluated automatically at termination</span>
+                </td>
+                <td>
+                  <span class="lang-ja">過切削・削り残し［mm］、ホルダ／治具3D干渉、側面加工漏れ、理想サイクルタイム比 η を直列ゲートで厳密判定</span>
+                  <span class="lang-en">Serial gates strictly evaluate overcut/rest stock [mm], 3D holder/fixture collisions, flank coverage, and cycle-time efficiency η</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
-    <h2>Built on open source</h2>
-    <div class="stack">
-      <span class="chip">LinuxCNC</span><span class="chip">EtherCAT</span>
-      <span class="chip">Three.js</span><span class="chip">FastAPI</span>
-      <span class="chip">Kestra</span><span class="chip">Grafana / Prometheus</span>
-      <span class="chip">NocoDB</span><span class="chip">PostgreSQL</span>
-      <span class="chip">trimesh / OpenCascade</span><span class="chip">Docker</span>
+  <!-- ==================== 2. 3-LAYER ARCHITECTURE ==================== -->
+  <section id="three-layer" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div>
+          <h2>
+            <span class="lang-ja">全体アーキテクチャ：Layer 1 ／ Git・CI ／ Layer 2 の3層分離</span>
+            <span class="lang-en">3-Layer Architecture: Production Runtime, Git/CI Hub &amp; AI Evolution</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-ja">本番ランタイムの安定性（決定論的実行・コード自動書換ゼロ）と、AI＋自動回帰CIによる継続的なソフトウェア自己改善を疎結合に両立します。</span>
+            <span class="lang-en">Decouples deterministic 24/7 job execution (zero self-modifying code in production) from autonomous AI bug-fixing and simulator-backed CI/CD.</span>
+          </p>
+        </div>
+      </div>
+
+      <figure class="diagram-card">
+        <img src="img/architecture_ja.svg" alt="3レイヤー全体アーキテクチャ図" class="diagram-img lang-ja">
+        <img src="img/architecture_en.svg" alt="3-Layer System Architecture Diagram" class="diagram-img lang-en">
+        <figcaption>
+          <span class="lang-ja">図1：直列品質ゲートを備えた決定論的パイプライン（Layer 1）と、Git Issue・自動回帰CIを介した自己改善ループ（Layer 2）。すべて個人環境・OSS・公開データのみで構築。</span>
+          <span class="lang-en">Fig. 1: Deterministic machining &amp; serial quality-gate pipeline (Layer 1) connected to an isolated AI engineering &amp; simulator-regression loop (Layer 2) via Git Issues and Pull CD. Built purely on open-source software and public specifications.</span>
+        </figcaption>
+      </figure>
+
+      <div class="layer-cards">
+        <article class="layer-card layer-1">
+          <div class="layer-header">
+            <span class="layer-badge badge-teal">Layer 1 · Production</span>
+            <h3>
+              <span class="lang-ja">決定論的コア加工・実検証ランタイム</span>
+              <span class="lang-en">Deterministic Machining &amp; Verification Runtime</span>
+            </h3>
+          </div>
+          <p>
+            <span class="lang-ja">固定リリースのみで24時間稼働し、本番環境上でのソースコード自動書き換えを一切禁止。STEP投入から工程計画、OCC CAM、専用KVM内LinuxCNC-sim捕捉、OpenVDB品質ゲートまでを再現性100%で実行し、不成立時は構造化された失敗証跡（JSON）を出力します。</span>
+            <span class="lang-en">Runs pinned releases 24/7 with self-modification strictly disabled. Executes STEP ingestion, CAPP, OCC CAM, KVM-isolated LinuxCNC-sim trajectory capture, and OpenVDB quality gates with 100% reproducibility, emitting structured failure evidence on rejection.</span>
+          </p>
+        </article>
+
+        <article class="layer-card layer-git">
+          <div class="layer-header">
+            <span class="layer-badge badge-slate">Git &amp; CI Layer</span>
+            <h3>
+              <span class="lang-ja">要求受付・規約ガードレール・リリース正本</span>
+              <span class="lang-en">Canonical Intake, Guardrails &amp; Release Hub</span>
+            </h3>
+          </div>
+          <p>
+            <span class="lang-ja">ゲート不成立証跡やWeb UIからの改善要望を重複なくIssueへ自動起票。人間はIssue上の優先度付け・コメント指示・却下（Close）で大局を統制します。PRには「保護パス変更禁止・自前Gコードパーサー禁止・テスト削除/skip禁止」の自動ガードレールと回帰CIを強制します。</span>
+            <span class="lang-en">De-duplicates failure traces and operator chat feedback into canonical Git Issues where humans steer priorities or close unwanted items. Enforces automated PR guardrails (forbidding custom G-code parsers, protected-path edits, or skipped tests) before merge.</span>
+          </p>
+        </article>
+
+        <article class="layer-card layer-2">
+          <div class="layer-header">
+            <span class="layer-badge badge-blue">Layer 2 · AI + CI</span>
+            <h3>
+              <span class="lang-ja">隔離開発ワークスペース＆実シミュレータ回帰検証</span>
+              <span class="lang-en">Isolated AI Workspace &amp; Simulator Regression</span>
+            </h3>
+          </div>
+          <p>
+            <span class="lang-ja">Open Issueと失敗証跡を受領し、隔離worktree上で原因段階の特定とコード修正を実施。単体テスト・B-Rep到達分割回帰に加え、<strong>CAM変更時は実CNCシミュレータ完走・品質ゲート合格を必須化</strong>。全CI合格後にPull CD（ヘルスゲート＋自動ロールバック付）でLayer 1へ配信されます。</span>
+            <span class="lang-en">Pulls open Issues into an isolated git worktree to diagnose root causes and patch CAPP/CAM code. Enforces unit tests, B-Rep reach regression, and <strong>mandatory real CNC simulator verification for CAM changes</strong>, delivering green builds to Layer 1 via Pull CD with automatic rollback.</span>
+          </p>
+        </article>
+      </div>
+
+      <figure class="diagram-card" style="margin-top: 28px;">
+        <img src="img/deployment_ja.svg" alt="3レイヤー運用・デプロイメント構成図" class="diagram-img lang-ja">
+        <img src="img/deployment_en.svg" alt="3-Layer Operations and Pull CD Topology" class="diagram-img lang-en">
+        <figcaption>
+          <span class="lang-ja">図2：単一ホスト分離構成でも、オンプレ／クラウド本番サーバー＋別開発マシン構成でも同一アーキテクチャでスケールする製造向けCI/CDトポロジ。</span>
+          <span class="lang-en">Fig. 2: Manufacturing CI/CD topology scaling identically from single-host directory isolation to distributed production-server + remote development workstation setups.</span>
+        </figcaption>
+      </figure>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
-    <h2>Status &amp; contact</h2>
-    <p class="lead">Currently in active development (prototype). For collaboration, a demo,
-      or any questions, please get in touch.</p>
-    <p style="margin-top:16px;">
-      <a class="cta" href="mailto:u210329d@gmail.com?subject=Replicut%20inquiry">📧 Contact</a>
-    </p>
-  </div>
-</section>
+  <!-- ==================== 3. RULED-SURFACE-FIRST CAPP & OCC CAM ==================== -->
+  <section id="capp-cam" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div>
+          <h2>
+            <span class="lang-ja">線織面（Ruled Surface）優先の工程計画と独自 B-Rep CAM</span>
+            <span class="lang-en">Ruled-Surface-First Process Planning &amp; Custom B-Rep CAM</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-ja">除去体積だけで加工方向を選ぶと、本来エンドミル側面で美しく仕上げられる壁面までボール等高線加工になりがちです。本設計ではSTEPのB-Rep曲面定義を直接解析し、「側面加工ファースト」で段取りと領域分割を決定します。</span>
+            <span class="lang-en">Volume-only direction picking often degrades clean walls into slow ball-end contouring. By inspecting exact STEP B-Rep surface definitions without mesh approximation, the planner prioritizes end-mill flank machining first.</span>
+          </p>
+        </div>
+      </div>
 
-<footer>
-  <div class="wrap">© Replicut — AI-driven CNC digital twin. Built on LinuxCNC and open source.</div>
+      <figure class="diagram-card">
+        <img src="img/ruled_surface_ja.svg" alt="線織面優先の方向割当とB-Rep分割・Flank Gate" class="diagram-img lang-ja">
+        <img src="img/ruled_surface_en.svg" alt="Ruled-Surface-First Direction Assignment and Flank Gate" class="diagram-img lang-en">
+        <figcaption>
+          <span class="lang-ja">図3：STEP B-Repからの線織面抽出 → 工具組立の厳密干渉証明に基づくCP-SAT方向最適化 → 側面帯（band）保全付きB-Rep到達分割とFlank Gate。</span>
+          <span class="lang-en">Fig. 3: Direct B-Rep ruled-surface extraction → CP-SAT setup solver backed by full tool-assembly collision proofs → flank-band preservation and mandatory Flank Gate.</span>
+        </figcaption>
+      </figure>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-kicker">Direct B-Rep Analytics</div>
+          <h3>
+            <span class="lang-ja">フィッティングなしのB-Rep直接解析・旋削／ミル割当</span>
+            <span class="lang-en">Exact B-Rep Inspection &amp; Mill-Turn Split</span>
+          </h3>
+          <p>
+            <span class="lang-ja">平面・円筒・押出・次数1 B-spline・円錐などの母線方向をSTEPから直接読取。回転対称部は回転射影によって旋削（Turning）とミル加工へ自動分担します。</span>
+            <span class="lang-en">Reads rulings directly from analytic planes, cylinders, extrusions, and degree-1 B-splines while rotational projection automatically partitions turning vs. milling stock.</span>
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-kicker">Minkowski Reach Split</div>
+          <h3>
+            <span class="lang-ja">大径→小径の厳密到達分割と隅取りの統一処理</span>
+            <span class="lang-en">Large-to-Small Reach Partitioning</span>
+          </h3>
+          <p>
+            <span class="lang-ja">工具半径・首・ホルダ分の禁止領域（ミンコフスキー和）から工具中心の限界線を算出。大径工具で届かない隅や狭溝だけが幾何学的に小径工具へ引き継がれ、公差内に収まる隅は自動省略されます。</span>
+            <span class="lang-en">Computes exact tool-center limit boundaries from cutter, neck, and holder offsets. Residual corners exceeding tolerance naturally hand off to smaller tools without ad-hoc corner-picking heuristics.</span>
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-kicker">Custom Open CASCADE CAM</div>
+          <h3>
+            <span class="lang-ja">汎用CAD依存を排した独自 OCC CAM</span>
+            <span class="lang-en">Standalone Open CASCADE (OCP) CAM</span>
+          </h3>
+          <p>
+            <span class="lang-ja">外部デスクトップCADへの依存を撤廃し、Open CASCADEカーネル上で3軸・3+2割出し・同一把持内A/C再割出し側面仕上げ・Tスロット・同時5軸・旋削パスを一貫生成します。</span>
+            <span class="lang-en">Eliminates desktop-CAD dependencies with a dedicated Open CASCADE engine supporting 3-axis, 3+2 indexing, in-grip rotary flank re-indexing, T-slot undercuts, simultaneous 5-axis, and turning.</span>
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-kicker">OR-Tools CP-SAT &amp; OpenVDB</div>
+          <h3>
+            <span class="lang-ja">多段取り再把持計画とOpenVDB連続残材更新</span>
+            <span class="lang-en">Multi-Setup Re-Gripping &amp; OpenVDB In-Process Stock</span>
+          </h3>
+          <p>
+            <span class="lang-ja">前後制約（上側→下側、入口面→穴、センタ→下穴→タップ）と保持面残存を満たしつつ段取り替え・工具交換をCP-SATで最小化。先行工程のOpenVDB連続掃引で空切削パスを削減します。</span>
+            <span class="lang-en">CP-SAT minimizes tool changes and re-clamping while respecting precedence and clamping stability; OpenVDB continuous sweeps update in-process stock between setups to prune air-cutting.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. REAL SIMULATOR CAPTURE & QUALITY GATES ==================== -->
+  <section id="verification" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <div>
+          <h2>
+            <span class="lang-ja">実CNCシミュレータ軌跡捕捉と直列品質・効率ゲート</span>
+            <span class="lang-en">Real CNC Simulator Capture &amp; Serial Quality / Efficiency Gates</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-ja">「CAMの内部座標では綺麗に見えたが実機制御ではアラームや過切削が起きる」問題を防ぐため、自前の簡易Gコードパーサーによる検証を規約で禁止し、必ず実CNC制御シミュレータの実行捕捉軌跡から形状を再構成します。</span>
+            <span class="lang-en">To eliminate gaps between idealized CAM paths and controller behavior, custom G-code parsers are forbidden for verification. Every job is executed in an isolated CNC controller simulator, and its captured trajectory drives volumetric stock reconstruction.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-strip">
+        <div class="pipe-stage">
+          <span class="pipe-step">Gate 1</span>
+          <h4>
+            <span class="lang-ja">入力ゲート</span>
+            <span class="lang-en">Input Gate</span>
+          </h4>
+          <p>
+            <span class="lang-ja">STEPスキーマ・単位・多様体B-Rep整合・必須公差の検査</span>
+            <span class="lang-en">STEP schema, units, manifold B-Rep &amp; PMI completeness</span>
+          </p>
+        </div>
+        <div class="pipe-stage">
+          <span class="pipe-step">Gate 2</span>
+          <h4>
+            <span class="lang-ja">工程成立 &amp; Flank Gate</span>
+            <span class="lang-en">Feasibility &amp; Flank Gate</span>
+          </h4>
+          <p>
+            <span class="lang-ja">線織面の側面加工漏れ検査、把持安定性、工具到達・順序検証</span>
+            <span class="lang-en">Zero ball-fallback on flankable faces, clamping &amp; reach check</span>
+          </p>
+        </div>
+        <div class="pipe-stage">
+          <span class="pipe-step">Gate 3</span>
+          <h4>
+            <span class="lang-ja">実CNCシム完走・捕捉ゲート</span>
+            <span class="lang-en">Sim Run &amp; Capture Gate</span>
+          </h4>
+          <p>
+            <span class="lang-ja">専用KVM LinuxCNC-sim完走、主軸同期、ホルダ／治具3D干渉検査</span>
+            <span class="lang-en">Full NC completion in KVM LinuxCNC-sim, spindle sync &amp; 3D collision</span>
+          </p>
+        </div>
+        <div class="pipe-stage">
+          <span class="pipe-step">Gate 4</span>
+          <h4>
+            <span class="lang-ja">最終幾何・効率ゲート</span>
+            <span class="lang-en">Final Geometry &amp; η Gate</span>
+          </h4>
+          <p>
+            <span class="lang-ja">OpenVDB再構成形状の過切削・削り残し［mm］と理想時間比 η 判定</span>
+            <span class="lang-en">OpenVDB overcut / rest-stock tolerance &amp; ideal cycle-time ratio η</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 24px;">
+        <table class="arch-table">
+          <thead>
+            <tr>
+              <th>
+                <span class="lang-ja">最終評価カテゴリ</span>
+                <span class="lang-en">Evaluation Dimension</span>
+              </th>
+              <th>
+                <span class="lang-ja">定量算出メソッド</span>
+                <span class="lang-en">Quantitative Computation</span>
+              </th>
+              <th>
+                <span class="lang-ja">不合格時のアクション（公差緩和なし）</span>
+                <span class="lang-en">On Rejection (Zero Tolerance Relaxation)</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>
+                  <span class="lang-ja">幾何精度（過切削・削り残し）</span>
+                  <span class="lang-en">Geometric Fidelity</span>
+                </strong>
+              </td>
+              <td>
+                <span class="lang-ja">捕捉した実工具姿勢を OpenVDB 連続掃引で素材から減算し、目標 STEP B-Rep との過切削量・削り残し量［mm］を算出</span>
+                <span class="lang-en">Subtracts continuous OpenVDB tool sweeps along captured postures from stock and measures max gouge and rest material [mm] vs. STEP B-Rep</span>
+              </td>
+              <td>
+                <span class="lang-ja">許容値超過で即不合格 → 失敗面・工程IDを含む証跡を出力し Git Issue 自動起票</span>
+                <span class="lang-en">Immediate reject above tolerance → emits structured face/op diagnostics to Git Issue</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>
+                  <span class="lang-ja">3D干渉・制御追従性</span>
+                  <span class="lang-en">3D Collision &amp; Tracking</span>
+                </strong>
+              </td>
+              <td>
+                <span class="lang-ja">シャンク・ホルダ・治具・機械構造の3D干渉検査、主軸回転同期（切削中の主軸停止検知）、指令軌跡と捕捉軌跡の追従偏差</span>
+                <span class="lang-en">Checks 3D shank/holder/fixture/machine collisions, spindle-on interlocks during cutting, and command-vs-actual path deviation</span>
+              </td>
+              <td>
+                <span class="lang-ja">1箇所でも干渉・非同期があれば不合格 → 安全上界・退避経路または段取り方向を再計画</span>
+                <span class="lang-en">Any collision or unsynchronized cut rejects the job and triggers retract/setup repair</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>
+                  <span class="lang-ja">サイクルタイム効率 η・負荷</span>
+                  <span class="lang-en">Cycle Efficiency η &amp; Load</span>
+                </strong>
+              </td>
+              <td>
+                <span class="lang-ja">形状と工具カタログ除去率のみから算出した理論基準時間 T<sub>ideal</sub> に対する実捕捉時間比 η = T<sub>ideal</sub> / T<sub>actual</sub>、空送り率、MRRスパイク密度 ρ</span>
+                <span class="lang-en">Evaluates efficiency η = T<sub>ideal</sub> / T<sub>actual</sub> against path-independent catalog MRR bounds, air-cut ratio, and engagement/MRR spike density ρ</span>
+              </td>
+              <td>
+                <span class="lang-ja">形状が合っていても η 低迷や過負荷スパイクがあれば不合格とし、実用サイクルタイムを担保</span>
+                <span class="lang-en">Rejects geometrically valid but sluggish or spiky toolpaths to guarantee practical cycle times</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. MODULAR STACK & ROADMAP ==================== -->
+  <section id="stack" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <div>
+          <h2>
+            <span class="lang-ja">モジュラーパッケージ構成・技術スタックと今後の拡張</span>
+            <span class="lang-en">Modular Package Architecture, Tech Stack &amp; Roadmap</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-ja">責務ごとに分離されたワークスペースパッケージとオープンソース基盤で構成し、制御シミュレータや機械モデルのアダプタ差し替えにも対応できる設計としています。</span>
+            <span class="lang-en">Organized into decoupled domain packages on an open-source foundation so controller adapters, machine models, and verification backends remain cleanly pluggable.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="pkg-grid">
+        <div class="pkg-item">
+          <code>core</code>
+          <p>
+            <span class="lang-ja">共有ドメインモデル・ジョブ契約・構造化修復スキーマ</span>
+            <span class="lang-en">Shared domain models, job contracts &amp; structured repair schemas</span>
+          </p>
+        </div>
+        <div class="pkg-item">
+          <code>machine-setup</code>
+          <p>
+            <span class="lang-ja">機械3Dキネマティクス・治具・工具組立カタログ管理</span>
+            <span class="lang-en">3D machine kinematics, workholding &amp; ISO 13399 tool assemblies</span>
+          </p>
+        </div>
+        <div class="pkg-item">
+          <code>cam</code>
+          <p>
+            <span class="lang-ja">線織面優先CAPP・CP-SAT最適化・B-Rep到達分割・独自OCC CAM</span>
+            <span class="lang-en">Ruled-first CAPP, CP-SAT solver, B-Rep reach split &amp; OCC CAM</span>
+          </p>
+        </div>
+        <div class="pkg-item">
+          <code>operation</code>
+          <p>
+            <span class="lang-ja">KVM実CNCシミュレータ実行捕捉・永続キュー・Git Issue連携</span>
+            <span class="lang-en">KVM simulator execution/capture, persistent queue &amp; Git Issue sync</span>
+          </p>
+        </div>
+        <div class="pkg-item">
+          <code>verification</code>
+          <p>
+            <span class="lang-ja">OpenVDB C++連続掃引・B-Rep形状比較・直列品質／効率ゲート</span>
+            <span class="lang-en">OpenVDB C++ volumetric sweep, B-Rep diff &amp; serial quality gates</span>
+          </p>
+        </div>
+        <div class="pkg-item">
+          <code>viewer</code>
+          <p>
+            <span class="lang-ja">FastAPI ＋ React/Three.js Web 3Dライブ再生・分割領域可視化UI</span>
+            <span class="lang-en">FastAPI + React/Three.js live 3D cut streaming &amp; diagnostics UI</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="chip-group" aria-label="Technology Stack">
+        <span class="tech-chip">Open CASCADE (OCP / B-Rep)</span>
+        <span class="tech-chip">OpenVDB (C++ Volumetric Sweep)</span>
+        <span class="tech-chip">OR-Tools CP-SAT</span>
+        <span class="tech-chip">LinuxCNC-sim (KVM Isolation)</span>
+        <span class="tech-chip">Gazebo Physics Co-Sim</span>
+        <span class="tech-chip">STEP ISO 10303-242 / AP238</span>
+        <span class="tech-chip">ISO 13399 Tool Assemblies</span>
+        <span class="tech-chip">Python / FastAPI</span>
+        <span class="tech-chip">React / Vite / Three.js</span>
+        <span class="tech-chip">SQLite WAL / systemd / Git CI/CD</span>
+      </div>
+
+      <div class="roadmap-box">
+        <h3>
+          <span class="lang-ja">今後の技術拡張テーマ</span>
+          <span class="lang-en">Ongoing Research &amp; Engineering Extensions</span>
+        </h3>
+        <div class="roadmap-cols">
+          <div>
+            <h4>
+              <span class="lang-ja">非改変AIによる自然言語ポリシー・動的戦略切替</span>
+              <span class="lang-en">Non-Invasive Natural-Language Policy &amp; Strategy Switching</span>
+            </h4>
+            <p>
+              <span class="lang-ja">Layer 1の本番コードを一切書き換えることなく、現場オペレータの自然言語指示（優先基準面、クランプ回避、時間／面品位バランス等）やワーク特性から内部の工程戦略パラメータを構造化選択し、直列品質ゲートで安全性を100%担保する仕組み。</span>
+              <span class="lang-en">Translating operator intent (datum priorities, clamping constraints, finish-vs-speed trade-offs) into structured CAPP strategy parameters inside Layer 1—without modifying source code, while still enforcing every deterministic quality gate.</span>
+            </p>
+          </div>
+          <div>
+            <h4>
+              <span class="lang-ja">実機バックアップからのツイン自動構築と物理・機上計測ループ</span>
+              <span class="lang-en">Automated Twin Bring-Up, Roughness Allowance &amp; On-Machine Probing</span>
+            </h4>
+            <p>
+              <span class="lang-ja">要求面粗さ（Ra）からの理論仕上げ代 δ の自動逆算付与、機上計測プロービングプログラムの自動生成と座標系更新、および既設実機のバックアップ・外部I/O挙動からデジタルツインを最小工数で立ち上げる標準パイプラインの拡張。</span>
+              <span class="lang-en">Analytical finishing-stock δ derivation from target Ra roughness, automated on-machine probing cycles, and streamlined digital-twin bring-up directly from real machine backups and measured I/O behavior.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="section section-contact">
+    <div class="container contact-inner">
+      <div>
+        <h2>
+          <span class="lang-ja">ステータス・お問い合わせ</span>
+          <span class="lang-en">Status &amp; Contact</span>
+        </h2>
+        <p>
+          <span class="lang-ja">本ページは個人のPC・オープンソースソフトウェア・公開規格データのみで構築している技術検証プロトタイプのアーキテクチャ概要です。技術的な議論・デモ・ご質問などはお気軽にご連絡ください。</span>
+          <span class="lang-en">This page summarizes an independent R&amp;D prototype built entirely with personal hardware, open-source software, and public standards. Feel free to reach out for technical discussions, architecture details, or demonstrations.</span>
+        </p>
+      </div>
+      <a class="btn btn-primary" id="cta-contact-mail" href="mailto:u210329d@gmail.com?subject=Autonomous%20CNC%20Architecture%20Inquiry">
+        <span class="lang-ja">メールで連絡する</span>
+        <span class="lang-en">Get in Touch</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>
+      <span class="lang-ja">© Autonomous CNC Digital-Twin &amp; Job Generation Architecture — Built on Open Standards &amp; Open Source.</span>
+      <span class="lang-en">© Autonomous CNC Digital-Twin &amp; Job Generation Architecture — Built on Open Standards &amp; Open Source.</span>
+    </span>
+    <a href="#top" id="footer-back-top">
+      <span class="lang-ja">トップへ戻る ↑</span>
+      <span class="lang-en">Back to top ↑</span>
+    </a>
+  </div>
 </footer>
 
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('[data-set-lang]');
+
+    function applyLang(lang) {
+      var normalized = lang === 'en' ? 'en' : 'ja';
+      root.setAttribute('lang', normalized);
+      root.setAttribute('data-lang', normalized);
+      buttons.forEach(function (btn) {
+        var active = btn.getAttribute('data-set-lang') === normalized;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      try {
+        localStorage.setItem('preferred_lang', normalized);
+      } catch (e) {}
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var urlLang = params.get('lang');
+    var saved = null;
+    try {
+      saved = localStorage.getItem('preferred_lang');
+    } catch (e) {}
+
+    if (urlLang === 'en' || urlLang === 'ja') {
+      applyLang(urlLang);
+    } else if (saved === 'en' || saved === 'ja') {
+      applyLang(saved);
+    } else {
+      var browserJa = (navigator.language || '').toLowerCase().indexOf('ja') === 0;
+      applyLang(browserJa ? 'ja' : 'ja');
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-set-lang'));
+      });
+    });
+  })();
+</script>
 </body>
 </html>

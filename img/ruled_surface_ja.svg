@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="390" viewBox="0 0 1100 390">
+  <defs>
+    <marker id="arr-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="390" rx="14" fill="#ffffff" />
+  <g font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif">
+    <rect x="8" y="10" width="320" height="368" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+    <rect x="8" y="10" width="320" height="44" rx="12" fill="#0f766e"/>
+    <rect x="8" y="38" width="320" height="16" fill="#0f766e"/>
+    <text x="168" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">① STEP B-Rep から線織面を特定</text>
+
+    <rect x="24" y="68" width="288" height="92" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="36" y="90" font-size="14" font-weight="700" fill="#0f766e">平行母線の線織面（3+2 側面候補）</text>
+    <text x="36" y="112" font-size="12.5" fill="#1e293b">・平面 / 円筒面 / 押出面</text>
+    <text x="36" y="131" font-size="12.5" fill="#1e293b">・次数1の B-spline（平行母線）</text>
+    <text x="36" y="150" font-size="12" font-weight="600" fill="#0f766e">→ エンドミル側面で高効率・高精度仕上げ</text>
+
+    <rect x="24" y="172" width="288" height="70" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+    <text x="36" y="194" font-size="14" font-weight="700" fill="#0f766e">非平行母線の線織面（5軸側面候補）</text>
+    <text x="36" y="215" font-size="12.5" fill="#1e293b">・円錐面 / ねじれ線織面（母線が変化）</text>
+    <text x="36" y="233" font-size="12" fill="#475569">→ 同時5軸の側面追従候補として記録</text>
+
+    <rect x="24" y="254" width="288" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="36" y="276" font-size="13.5" font-weight="700" fill="#475569">非線織面（自由曲面・球・トーラス）</text>
+    <text x="36" y="298" font-size="12" fill="#475569">→ 可視方向からボール等高線 / 同時5軸</text>
+
+    <text x="168" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">曲面定義を直接読取（メッシュ近似なし）</text>
+    <text x="168" y="360" text-anchor="middle" font-size="11.5" fill="#475569">Open CASCADE B-Rep 直接解析</text>
+
+    <path d="M328,185 L368,185" fill="none" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+
+    <rect x="372" y="10" width="356" height="368" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="372" y="10" width="356" height="44" rx="12" fill="#1d4ed8"/>
+    <rect x="372" y="38" width="356" height="16" fill="#1d4ed8"/>
+    <text x="550" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">② 側面加工を最優先で方向割り当て</text>
+
+    <rect x="388" y="68" width="324" height="84" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="400" y="90" font-size="14" font-weight="700" fill="#1d4ed8">B-Rep 厳密干渉で側面経路を事前証明</text>
+    <text x="400" y="111" font-size="12.5" fill="#1e293b">・刃長・シャンク・ホルダが設計に無干渉</text>
+    <text x="400" y="130" font-size="12.5" fill="#1e293b">・凹R適合と底面クリアランス成立を事前検証</text>
+    <text x="400" y="146" font-size="11.5" fill="#475569">（ISO 13399 工具組立ジオメトリを使用）</text>
+
+    <rect x="388" y="164" width="324" height="104" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="400" y="186" font-size="14" font-weight="700" fill="#1d4ed8">CP-SAT による優先方向・段取り最適化</text>
+    <text x="400" y="208" font-size="12.5" fill="#1e293b">・側面可能な線織面はボール等高線を禁止</text>
+    <text x="400" y="227" font-size="12.5" fill="#1e293b">・母線方向／底面厳密方向を優先割当</text>
+    <text x="400" y="246" font-size="12.5" fill="#1e293b">・平面は他面の方向へ「相乗り」させ、</text>
+    <text x="400" y="262" font-size="12.5" fill="#1e293b">  不要な傾き段取り・持ち替えを削減</text>
+
+    <rect x="388" y="280" width="324" height="82" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="400" y="302" font-size="13.5" font-weight="700" fill="#1e3a8a">傾いた線織面の扱い（段取り増なし）</text>
+    <text x="400" y="323" font-size="12.5" fill="#1e293b">・主軸6方向外の線織面は段取りを増やさず</text>
+    <text x="400" y="342" font-size="12.5" fill="#1e293b">  同一把持内のA/C再割出しで側面加工</text>
+
+    <path d="M728,185 L768,185" fill="none" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+
+    <rect x="772" y="10" width="320" height="368" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="772" y="10" width="320" height="44" rx="12" fill="#d97706"/>
+    <rect x="772" y="38" width="320" height="16" fill="#d97706"/>
+    <text x="932" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">③ B-Rep分割・帯保全・Flank Gate</text>
+
+    <rect x="788" y="68" width="288" height="86" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="800" y="90" font-size="14" font-weight="700" fill="#b45309">先行段取りで「側面帯」を保全</text>
+    <text x="800" y="111" font-size="12.5" fill="#1e293b">・後段で側面仕上げする帯（band）を</text>
+    <text x="800" y="130" font-size="12.5" fill="#1e293b">  先行段取りのB-Rep分割から予約除外</text>
+    <text x="800" y="147" font-size="11.5" fill="#475569">（先行工程による側面取り代の毀損を防止）</text>
+
+    <rect x="788" y="166" width="288" height="90" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="800" y="188" font-size="14" font-weight="700" fill="#b45309">B-Rep到達分割 ＋ 残材引き渡し</text>
+    <text x="800" y="209" font-size="12.5" fill="#1e293b">・選択方向で素材−設計をB-Rep直接分割</text>
+    <text x="800" y="228" font-size="12.5" fill="#1e293b">・大径→小径の荒取り＋側面1パス仕上げ</text>
+    <text x="800" y="247" font-size="12.5" fill="#1e293b">・届かない残材のみTスロット／同時5軸</text>
+
+    <rect x="788" y="268" width="288" height="94" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+    <text x="800" y="291" font-size="14.5" font-weight="700" fill="#92400e">必須ゲート：Flank Gate（側面検証）</text>
+    <text x="800" y="313" font-size="12.5" fill="#1e293b">・側面加工可能な線織面がボール等高線で</text>
+    <text x="800" y="332" font-size="12.5" fill="#1e293b">  削られていれば計画段階で不合格</text>
+    <text x="800" y="352" font-size="12" font-weight="600" fill="#92400e">→ 面品位とサイクルタイムを構造的に保証</text>
+  </g>
+</svg>

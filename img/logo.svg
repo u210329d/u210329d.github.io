@@ -1,46 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="Replicut logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" width="112" height="112" role="img" aria-label="3-axis origin gizmo mark">
   <defs>
     <style>
-      .ink   { fill: #0B1F3A; }
-      .blue  { stroke: #0B3D91; }
-      .axis  { stroke: #0B1F3A; stroke-width: 3; fill: none; stroke-linecap: round; }
-      .blueaxis { stroke: #0B3D91; stroke-width: 3; fill: none; stroke-linecap: round; }
-      .lbl   { font-family: "JetBrains Mono","SFMono-Regular",Consolas,monospace; font-size: 13px; font-weight: 600; }
-      .word  { font-family: "JetBrains Mono","SFMono-Regular",Consolas,monospace; font-size: 40px; font-weight: 700; letter-spacing: -1px; }
+      .ink { fill: #0B1F3A; }
+      .axis { stroke: #0B1F3A; stroke-width: 3.2; fill: none; stroke-linecap: round; }
+      .tealaxis { stroke: #0f766e; stroke-width: 3.2; fill: none; stroke-linecap: round; }
+      .blueaxis { stroke: #1d4ed8; stroke-width: 3.2; fill: none; stroke-linecap: round; }
+      .lbl { font-family: "JetBrains Mono","SFMono-Regular",Consolas,monospace; font-size: 13px; font-weight: 700; }
       .bracket { stroke: #0B1F3A; stroke-width: 3.5; fill: none; stroke-linecap: round; }
     </style>
   </defs>
-
-  <!-- ── Origin Gizmo mark ── -->
-  <g transform="translate(8,8)">
-    <!-- left bracket -->
-    <path class="bracket" d="M14 6 H6 V98 H14"/>
-    <!-- right bracket -->
-    <path class="bracket" d="M90 6 H98 V98 H90"/>
-
-    <!-- gizmo origin -->
-    <g transform="translate(52,60)">
-      <!-- Z axis (up) -->
-      <path class="axis" d="M0 0 L0 -42"/>
-      <path class="axis" d="M0 -42 l-5 9 M0 -42 l5 9"/>
-      <text class="lbl ink" x="-4" y="-46">Z</text>
-
-      <!-- X axis (left-down, toward viewer, iso) -->
-      <path class="blueaxis" d="M0 0 L-40 20"/>
-      <path class="blueaxis" d="M-40 20 l10 0 M-40 20 l3 -9"/>
-      <text class="lbl" fill="#0B3D91" x="-52" y="26">X</text>
-
-      <!-- Y axis (right-down, iso) -->
-      <path class="axis" d="M0 0 L40 20"/>
-      <path class="axis" d="M40 20 l-10 0 M40 20 l-3 -9"/>
-      <text class="lbl ink" x="44" y="26">Y</text>
-
-      <!-- origin dot -->
-      <circle class="ink" cx="0" cy="0" r="5.5"/>
-      <circle cx="0" cy="0" r="9.5" fill="none" stroke="#0B3D91" stroke-width="1.5"/>
+  <g transform="translate(4,4)">
+    <path class="bracket" d="M16 6 H6 V98 H16"/>
+    <path class="bracket" d="M88 6 H98 V98 H88"/>
+    <g transform="translate(52,58)">
+      <path class="tealaxis" d="M0 0 L0 -40"/>
+      <path class="tealaxis" d="M0 -40 l-5 9 M0 -40 l5 9"/>
+      <text class="lbl" fill="#0f766e" x="-4" y="-44">Z</text>
+      <path class="blueaxis" d="M0 0 L-36 18"/>
+      <path class="blueaxis" d="M-36 18 l10 0 M-36 18 l3 -9"/>
+      <text class="lbl" fill="#1d4ed8" x="-48" y="24">X</text>
+      <path class="axis" d="M0 0 L36 18"/>
+      <path class="axis" d="M36 18 l-10 0 M36 18 l-3 -9"/>
+      <text class="lbl ink" x="40" y="24">Y</text>
+      <circle class="ink" cx="0" cy="0" r="5"/>
+      <circle cx="0" cy="0" r="9" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
     </g>
   </g>
-
-  <!-- ── Wordmark ── -->
-  <text class="word ink" x="124" y="74">Repli<tspan fill="#0B3D91">cut</tspan></text>
 </svg>
