@@ -1,12 +1,8 @@
 # u210329d.github.io
 
-Personal GitHub Pages site (user root page), served at **https://u210329d.github.io/**.
+Personal GitHub Pages site served at **https://u210329d.github.io/**.
 
-Currently hosts the **Replicut** project page — an AI-driven CNC digital-twin platform built on
-LinuxCNC. The URL is intentionally project-name-agnostic: if the project is ever renamed, the
-content here changes but the URL (and the QR code printed on business cards) stays valid. A future
-personal/portfolio page can live here too, linking out to individual projects.
+Presents the **Self-Improving Autonomous CNC Machining Architecture** (bilingual Japanese / English) — an open-standards-based prototype covering STEP AP242 B-Rep ingestion, ruled-surface-first CAPP & Open CASCADE CAM, real CNC simulator trajectory capture, OpenVDB volumetric quality gates, and a 3-layer Git/CI self-improvement loop.
 
-🔗 Live: https://u210329d.github.io/
-
-Contact: u210329d@gmail.com
+- Live: https://u210329d.github.io/
+- Contact: u210329d@gmail.com
