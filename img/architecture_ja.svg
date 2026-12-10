@@ -132,15 +132,15 @@
 
     <rect fill="#ffffff" stroke="#2563eb" stroke-width="1.7" x="168" y="470" width="256" height="48" rx="8" />
     <text x="296" y="490" text-anchor="middle" font-size="14.5" fill="#1e3a8a" font-weight="700">② 工程計画（CAPP）</text>
-    <text x="296" y="508" text-anchor="middle" font-size="10.8" fill="#334155">線織面特定・優先方向割当・B-Rep分割</text>
+    <text x="296" y="508" text-anchor="middle" font-size="10.8" fill="#334155">B-Rep直接解析・段取り最適化・到達分割</text>
 
     <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.7" x="168" y="528" width="256" height="48" rx="8" />
-    <text x="296" y="548" text-anchor="middle" font-size="14.5" fill="#9a3412" font-weight="700">工程成立 ＆ Flank ゲート</text>
-    <text x="296" y="566" text-anchor="middle" font-size="10.8" fill="#334155">側面加工漏れ・到達・把持安定・順序</text>
+    <text x="296" y="548" text-anchor="middle" font-size="14.5" fill="#9a3412" font-weight="700">工程成立ゲート</text>
+    <text x="296" y="566" text-anchor="middle" font-size="10.8" fill="#334155">工具到達性・把持安定・工程順序検証</text>
 
     <rect fill="#ffffff" stroke="#2563eb" stroke-width="1.7" x="300" y="586" width="240" height="48" rx="8" />
     <text x="420" y="606" text-anchor="middle" font-size="14.5" fill="#1e3a8a" font-weight="700">③ NCプログラム生成</text>
-    <text x="420" y="624" text-anchor="middle" font-size="10.8" fill="#334155">独自OCC CAM（3+2/側面/5軸/旋削）</text>
+    <text x="420" y="624" text-anchor="middle" font-size="10.8" fill="#334155">独自OCC CAM（3軸/3+2/同時5軸/旋削）</text>
 
     <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.7" x="300" y="644" width="240" height="48" rx="8" />
     <text x="420" y="664" text-anchor="middle" font-size="14.5" fill="#9a3412" font-weight="700">工具経路ゲート</text>
