@@ -1,117 +1,138 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="606" viewBox="0 0 1100 606">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="632" viewBox="0 0 1100 632">
   <defs>
-    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#64748b" /></marker>
-    <marker id="agent-start" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#2563eb" /></marker>
-    <marker id="agent-feedback" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b91c1c" /></marker>
+    <marker id="arr-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b91c1c"/></marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0f766e"/></marker>
   </defs>
-  <rect width="1100" height="606" rx="14" fill="#ffffff" />
+  <rect width="1100" height="632" rx="14" fill="#ffffff" />
+
   <g font-family="Inter, Segoe UI, system-ui, sans-serif">
-    <rect x="10" y="172" width="1080" height="426" rx="12" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="8 5" />
-    <rect x="704" y="556" width="372" height="28" rx="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2" />
-    <text x="890" y="574" text-anchor="middle" font-size="11" fill="#115e59" font-weight="700">Layer 1 (Production): Deterministic Runtime (Zero Rewrite)</text>
-    <rect x="18" y="306" width="118" height="84" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="5 3" />
-    <text x="77" y="323" text-anchor="middle" font-size="10" fill="#854d0e" font-weight="700">[Planned]</text>
-    <text x="77" y="338" text-anchor="middle" font-size="9.8" fill="#713f12" font-weight="700">NL Policy &amp;</text>
-    <text x="77" y="352" text-anchor="middle" font-size="9.8" fill="#713f12" font-weight="700">Strategy Switch</text>
-    <text x="77" y="368" text-anchor="middle" font-size="9" fill="#854d0e" font-weight="400">Per-job tuning</text>
-    <text x="77" y="381" text-anchor="middle" font-size="9" fill="#854d0e" font-weight="400">no code edit</text>
-    <path d="M136 328H154" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#a)" />
-  </g>
-  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
-    <polygon fill="#ecfdf5" stroke="#059669" stroke-width="1.6" points="42,182 260,182 248,230 30,230" />
-    <text x="145.0" y="202" text-anchor="middle" font-size="14.5" fill="#1e293b" font-weight="700">Input: CAD / STEP</text>
-    <text x="145.0" y="220" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">AP242 B-Rep, stock, material, PMI</text>
-    <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6" x="30" y="242" width="230" height="48" rx="8" />
-    <text x="145.0" y="262" text-anchor="middle" font-size="14.5" fill="#1e293b" font-weight="700">Input Gate</text>
-    <text x="145.0" y="280" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Units, revision, solid &amp; PMI check</text>
-    <rect fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" x="158" y="306" width="256" height="48" rx="8" />
-    <text x="286.0" y="326" text-anchor="middle" font-size="14.5" fill="#1e293b" font-weight="700">Process Planning (CAPP)</text>
-    <text x="286.0" y="344" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Ruled-surface priority &amp; B-Rep split</text>
-    <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6" x="158" y="366" width="256" height="48" rx="8" />
-    <text x="286.0" y="386" text-anchor="middle" font-size="14.5" fill="#1e293b" font-weight="700">Feasibility &amp; Flank Gate</text>
-    <text x="286.0" y="404" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Flank check, reach, clamping, order</text>
-    <rect fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" x="300" y="426" width="240" height="48" rx="8" />
-    <text x="420.0" y="446" text-anchor="middle" font-size="14.5" fill="#1e293b" font-weight="700">NC Generation (CAM)</text>
-    <text x="420.0" y="464" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Custom OCC CAM (3+2/Flank/5x/Turn)</text>
-    <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6" x="300" y="486" width="240" height="48" rx="8" />
-    <text x="420.0" y="506" text-anchor="middle" font-size="14.5" fill="#1e293b" font-weight="700">Toolpath Gate</text>
-    <text x="420.0" y="524" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Work-coord sweep vs. stock check</text>
-    <rect fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" x="472" y="544" width="218" height="44" rx="8" />
-    <text x="581.0" y="563" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="700">Execute Real CNC Sim</text>
-    <text x="581.0" y="580" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">KVM LinuxCNC-sim + Gazebo</text>
-    <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6" x="580" y="484" width="240" height="48" rx="8" />
-    <text x="700.0" y="504" text-anchor="middle" font-size="14.5" fill="#1e293b" font-weight="700">NC Completion Gate</text>
-    <text x="700.0" y="522" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Full program run &amp; zero alarm</text>
-    <rect fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" x="650" y="426" width="240" height="48" rx="8" />
-    <text x="770.0" y="446" text-anchor="middle" font-size="14.2" fill="#1e293b" font-weight="700">Capture Actual Trajectory</text>
-    <text x="770.0" y="464" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Axes, tool &amp; spindle (no parser)</text>
-    <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6" x="650" y="366" width="240" height="48" rx="8" />
-    <text x="770.0" y="386" text-anchor="middle" font-size="14.2" fill="#1e293b" font-weight="700">Capture &amp; Collision Gate</text>
-    <text x="770.0" y="404" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Trace integrity, sync &amp; 3D collision</text>
-    <rect fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" x="792" y="301" width="276" height="48" rx="8" />
-    <text x="930.0" y="321" text-anchor="middle" font-size="14.2" fill="#1e293b" font-weight="700">Reconstruct Machined Solid</text>
-    <text x="930.0" y="339" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">OpenVDB continuous tool sweep</text>
-    <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6" x="792" y="241" width="276" height="48" rx="8" />
-    <text x="930.0" y="261" text-anchor="middle" font-size="13.8" fill="#1e293b" font-weight="700">Final Geometry &amp; η Gate</text>
-    <text x="930.0" y="279" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Overcut, gouge, rest stock &amp; η ratio</text>
-    <polygon fill="#ecfdf5" stroke="#059669" stroke-width="1.6" points="770,182 1086,182 1074,230 758,230" />
-    <text x="922.0" y="202" text-anchor="middle" font-size="13.5" fill="#1e293b" font-weight="700">Output: AP238 Machining Job</text>
-    <text x="922.0" y="220" text-anchor="middle" font-size="10.8" fill="#334155" font-weight="400">Geometry, setups, tools, feeds &amp; NC</text>
-    <path d="M145 230V239" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M235 290L265 303" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M390 414L415 423" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M835 366L865 352" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M930 241V233" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M518 534L536 541" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M700 484V476" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M286 354V364" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M420 474V484" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M770 426V416" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M930 301V291" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M640 544L692 534" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
-    <path d="M158 390H148V342H155" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" stroke-dasharray="5 4" />
-    <text x="148" y="446" text-anchor="middle" font-size="10.8" fill="#1e293b" font-weight="500">Gate failure emits structured trace</text>
-    <text x="148" y="463" text-anchor="middle" font-size="10.8" fill="#1e293b" font-weight="500">Auto-filed Git Issue → Layer 2 fix</text>
-    <text x="148" y="499" text-anchor="middle" font-size="10.5" fill="#1d4ed8" font-weight="700">Blue arrow: Pull CD + Auto-Rollback</text>
-    <text x="190" y="546" text-anchor="middle" font-size="11.2" fill="#334155" font-weight="500">Green: I/O · Blue: Process · Orange: Gate</text>
-    <text x="190" y="568" text-anchor="middle" font-size="10.8" fill="#854d0e" font-weight="500">Dashed Amber: Non-invasive policy switch</text>
-  </g>
-  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
-    <rect x="10" y="4" width="1080" height="72" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
-    <text x="550" y="26" text-anchor="middle" font-size="16" fill="#1e3a8a" font-weight="700">Layer 2 (AI Self-Improvement + Local Regression CI): Detached Workspace</text>
-    <text x="550" y="47" text-anchor="middle" font-size="12" fill="#1e293b" font-weight="400">Ingests Open Issues, human comments &amp; failure traces → root-cause fix → unit tests &amp; real CNC simulator regression</text>
-    <text x="550" y="65" text-anchor="middle" font-size="11.2" fill="#1d4ed8" font-weight="700">Isolated worktree PR → Guardrails + all-green CI auto-merge (real CNC sim mandatory for CAM) → Pull CD</text>
-    <rect x="10" y="96" width="1080" height="56" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.8" />
-    <text x="550" y="117" text-anchor="middle" font-size="13.8" fill="#ffffff" font-weight="700">Git / CI Layer (Canonical Intake, Automated Guardrails &amp; Release Hub)</text>
-    <rect x="28" y="124" width="336" height="22" rx="11" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1" />
-    <text x="196" y="139" text-anchor="middle" font-size="10.5" fill="#dbeafe" font-weight="700">PR → All-Green CI Auto-Merge (Fixes #N) → Pull CD</text>
-    <rect x="382" y="124" width="336" height="22" rx="11" fill="#1e293b" stroke="#94a3b8" stroke-width="1" />
-    <text x="550" y="139" text-anchor="middle" font-size="10.5" fill="#f1f5f9" font-weight="400">Guardrails: No custom G-code parser / No test skips</text>
-    <rect x="736" y="124" width="336" height="22" rx="11" fill="#7f1d1d" stroke="#f87171" stroke-width="1" />
-    <text x="904" y="139" text-anchor="middle" font-size="10.5" fill="#fee2e2" font-weight="700">Issues (Failure evidence &amp; operator requests)</text>
-    <path d="M260 76V93" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#agent-start)" />
-    <text x="166" y="90" text-anchor="middle" font-size="10" fill="#1d4ed8" font-weight="700">Isolated PR / CI Pass → Merge</text>
-    <path d="M840 96V79" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#agent-feedback)" />
-    <text x="940" y="90" text-anchor="middle" font-size="10" fill="#991b1b" font-weight="700">Open Issue &amp; human guidance</text>
-  </g>
-  <g fill="none" stroke-width="2.0" stroke-linejoin="round">
-    <path d="M305 152V204H256" stroke="#2563eb" marker-end="url(#agent-start)" />
-    <path d="M350 152V304" stroke="#2563eb" marker-end="url(#agent-start)" />
-    <path d="M475 152V424" stroke="#2563eb" marker-end="url(#agent-start)" />
-    <path d="M555 152V542" stroke="#2563eb" marker-end="url(#agent-start)" />
-    <path d="M600 152V440H648" stroke="#2563eb" marker-end="url(#agent-start)" />
-    <path d="M745 152V325H790" stroke="#2563eb" marker-end="url(#agent-start)" />
-    <path d="M260 266H446V154" stroke="#b91c1c" stroke-dasharray="5 4" marker-end="url(#agent-feedback)" />
-    <path d="M414 390H496V154" stroke="#b91c1c" stroke-dasharray="5 4" marker-end="url(#agent-feedback)" />
-    <path d="M540 510H545V154" stroke="#b91c1c" stroke-dasharray="5 4" marker-end="url(#agent-feedback)" />
-    <path d="M650 390H642V154" stroke="#b91c1c" stroke-dasharray="5 4" marker-end="url(#agent-feedback)" />
-    <path d="M792 265H710V154" stroke="#b91c1c" stroke-dasharray="5 4" marker-end="url(#agent-feedback)" />
-    <path d="M580 508V154" stroke="#b91c1c" stroke-dasharray="5 4" marker-end="url(#agent-feedback)" />
-  </g>
-  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
-    <rect x="294" y="158" width="224" height="22" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
-    <text x="406" y="173" text-anchor="middle" font-size="10.2" fill="#1d4ed8" font-weight="700">↓ Pull CD (Green CI + Auto-Rollback)</text>
-    <rect x="566" y="158" width="194" height="22" rx="11" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" />
-    <text x="663" y="173" text-anchor="middle" font-size="10.2" fill="#991b1b" font-weight="700">↑ File Issue (Failure Evidence)</text>
+    <!-- ==================== LAYER 1 (TOP): Production Machining & Serial Gate Pipeline ==================== -->
+    <rect x="14" y="10" width="1072" height="292" rx="12" fill="#f0fdf4" stroke="#0f766e" stroke-width="2.2"/>
+    <rect x="14" y="10" width="1072" height="40" rx="12" fill="#0f766e"/>
+    <rect x="14" y="38" width="1072" height="12" fill="#0f766e"/>
+    <text x="32" y="35" font-size="13.8" font-weight="700" fill="#ffffff">Layer 1 (Production): Deterministic Pipeline &amp; Serial Quality Gates</text>
+    <text x="1066" y="35" text-anchor="end" font-size="10.8" fill="#ccfbf1">View A: Data &amp; Verification Flow (Zero Self-Rewrite · 100% Reproducible)</text>
+
+    <!-- Row 1: Step 1 -> Step 2 -> Step 3 -> Step 4 -->
+    <rect x="30" y="64" width="242" height="92" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+    <text x="42" y="84" font-size="12.8" font-weight="700" fill="#065f46">1. Input: CAD / STEP &amp; Tool DB</text>
+    <text x="42" y="103" font-size="10.8" fill="#1e293b">• STEP AP242 B-Rep, PMI &amp; stock</text>
+    <text x="42" y="120" font-size="10.8" fill="#1e293b">• Machine kinematics &amp; ISO 13399 tools</text>
+    <rect x="40" y="131" width="222" height="19" rx="5" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="151" y="144" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400e">Gate: Units, manifold solid &amp; PMI check</text>
+
+    <rect x="296" y="64" width="248" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="308" y="84" font-size="12.8" font-weight="700" fill="#1e40af">2. Process Planning (CAPP)</text>
+    <text x="308" y="103" font-size="10.8" fill="#1e293b">• Ruled-surface priority CP-SAT solver</text>
+    <text x="308" y="120" font-size="10.8" fill="#1e293b">• Mill-turn split &amp; multi-setup regrip</text>
+    <rect x="306" y="131" width="228" height="19" rx="5" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="420" y="144" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400e">Gate: Flank coverage, reach &amp; clamping</text>
+
+    <rect x="568" y="64" width="248" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="580" y="84" font-size="12.8" font-weight="700" fill="#1e40af">3. Custom OCC CAM (NC Gen)</text>
+    <text x="580" y="103" font-size="10.8" fill="#1e293b">• Exact B-Rep reach split (large → small)</text>
+    <text x="580" y="120" font-size="10.8" fill="#1e293b">• 3+2, rotary flank, T-slot, 5-axis, turn</text>
+    <rect x="578" y="131" width="228" height="19" rx="5" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="692" y="144" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400e">Gate: Work-coord sweep &amp; stock check</text>
+
+    <rect x="840" y="64" width="228" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="850" y="84" font-size="12.5" font-weight="700" fill="#1e40af">4. Real CNC Sim &amp; Capture</text>
+    <text x="850" y="103" font-size="10.4" fill="#1e293b">• KVM LinuxCNC-sim + Gazebo physics</text>
+    <text x="850" y="120" font-size="10.4" fill="#1e293b">• Actual servo trace (no custom parser)</text>
+    <rect x="850" y="131" width="208" height="19" rx="5" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="954" y="144" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400e">Gate: Full run, sync &amp; 3D collision</text>
+
+    <path d="M272 110 H291" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <path d="M544 110 H563" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <path d="M816 110 H835" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <path d="M954 156 V174" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <!-- Row 2: Planned Extension | Step 6 Output <- Step 5 OpenVDB -->
+    <rect x="30" y="178" width="440" height="84" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="42" y="198" font-size="11.8" font-weight="700" fill="#854d0e">[Planned Extension: Non-Invasive AI Policy Inside Layer 1]</text>
+    <text x="42" y="217" font-size="10.4" fill="#713f12">• Selects CAPP strategy parameters from operator intent &amp; part traits</text>
+    <text x="42" y="234" font-size="10.4" fill="#713f12">• Zero code edits in production; verified by all serial gates (1–5)</text>
+    <text x="42" y="252" font-size="9.8" fill="#475569">Legend: Green = I/O Artifact · Blue-border = Process · Orange = Mandatory Gate</text>
+
+    <rect x="492" y="178" width="276" height="84" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="504" y="199" font-size="12.5" font-weight="700" fill="#065f46">6. Output: Verified Machining Job</text>
+    <text x="504" y="218" font-size="10.5" fill="#1e293b">• ISO 10303-238 job &amp; per-setup NC code</text>
+    <text x="504" y="235" font-size="10.5" fill="#1e293b">• Captured trace, 3D mesh &amp; gate report</text>
+    <text x="504" y="252" font-size="10" font-weight="700" fill="#0f766e">→ Emitted only after all 5 gates pass</text>
+
+    <rect x="788" y="178" width="280" height="84" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="800" y="198" font-size="12.6" font-weight="700" fill="#1e40af">5. OpenVDB Solid &amp; Final Evaluation</text>
+    <text x="800" y="216" font-size="10.8" fill="#1e293b">• Continuous tool sweep reconstructs solid</text>
+    <rect x="798" y="227" width="260" height="27" rx="5" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="928" y="244" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Gate: Overcut, rest stock [mm] &amp; efficiency η</text>
+
+    <path d="M788 220 H769" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <rect x="30" y="269" width="1038" height="24" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+    <text x="549" y="285" text-anchor="middle" font-size="10.6" font-weight="700" fill="#991b1b">* Any failure across Gates 1–5 halts immediately (zero tolerance relaxation) and forwards structured JSON failure evidence to Git / CI Layer</text>
+
+    <!-- ==================== ARROWS: LAYER 1 <-> GIT/CI LAYER ==================== -->
+    <path d="M84 302 V338" fill="none" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="6 3" marker-end="url(#arr-red)"/>
+    <text x="98" y="325" font-size="10.8" font-weight="700" fill="#991b1b">1. Auto-file gate failure traces &amp; requests to Git Issues</text>
+    <path d="M1016 343 V307" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+    <text x="1002" y="325" text-anchor="end" font-size="10.8" font-weight="700" fill="#1e40af">4. Pull CD of all-green main to Layer 1 (with auto-rollback)</text>
+
+    <!-- ==================== GIT / CI LAYER (MIDDLE): Canonical Hub ==================== -->
+    <rect x="14" y="343" width="1072" height="114" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+    <rect x="14" y="343" width="1072" height="34" rx="12" fill="#0f172a"/>
+    <rect x="14" y="365" width="1072" height="12" fill="#0f172a"/>
+    <text x="32" y="365" font-size="13.8" font-weight="700" fill="#ffffff">Git / CI Layer: Canonical Intake, Guardrails &amp; Release Hub (Shared with Fig. 2)</text>
+    <text x="1066" y="365" text-anchor="end" font-size="10.8" fill="#cbd5e1">Single source of truth decoupling Layer 1 &amp; Layer 2</text>
+
+    <rect x="30" y="386" width="332" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+    <text x="196" y="406" text-anchor="middle" font-size="11.8" font-weight="700" fill="#991b1b">Issues Intake (Canonical Failure Backlog)</text>
+    <text x="196" y="423" text-anchor="middle" font-size="10.4" fill="#334155">De-duplicated auto-filing of gate traces &amp; feedback</text>
+    <text x="196" y="438" text-anchor="middle" font-size="9.8" fill="#64748b">Humans steer priority, add guidance, or close items</text>
+
+    <rect x="384" y="386" width="332" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="550" y="406" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f172a">Automated Policy Guardrails</text>
+    <text x="550" y="423" text-anchor="middle" font-size="10.4" fill="#334155">Blocks custom G-code parsers, protected edits &amp; skips</text>
+    <text x="550" y="438" text-anchor="middle" font-size="9.8" fill="#64748b">Prevents artificial passes via threshold relaxation</text>
+
+    <rect x="738" y="386" width="330" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="903" y="406" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e40af">Regression CI &amp; Auto Squash Merge</text>
+    <text x="903" y="423" text-anchor="middle" font-size="10.4" fill="#334155">Merges PRs into main only when all checks pass</text>
+    <text x="903" y="438" text-anchor="middle" font-size="9.8" fill="#64748b">Failing checks strictly block regression from production</text>
+
+    <path d="M362 416 H379" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+    <path d="M716 416 H733" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+    <!-- ==================== ARROWS: GIT/CI LAYER <-> LAYER 2 ==================== -->
+    <path d="M84 457 V493" fill="none" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="6 3" marker-end="url(#arr-red)"/>
+    <text x="98" y="480" font-size="10.8" font-weight="700" fill="#991b1b">2. Pull Open Issues, human comments &amp; failure traces</text>
+    <path d="M1016 498 V462" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+    <text x="1002" y="480" text-anchor="end" font-size="10.8" font-weight="700" fill="#1e40af">3. Submit simulator-verified PR → Auto-merge on green CI</text>
+
+    <!-- ==================== LAYER 2 (BOTTOM): AI Self-Improvement & Regression ==================== -->
+    <rect x="14" y="498" width="1072" height="124" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+    <rect x="14" y="498" width="1072" height="34" rx="12" fill="#1d4ed8"/>
+    <rect x="14" y="520" width="1072" height="12" fill="#1d4ed8"/>
+    <text x="32" y="520" font-size="13.8" font-weight="700" fill="#ffffff">Layer 2 (AI Engineering + Simulator Regression CI): Self-Improvement Layer</text>
+    <text x="1066" y="520" text-anchor="end" font-size="10.8" fill="#dbeafe">Pinpoints failing pipeline stage (CAPP / CAM / Verifier) &amp; validates fix</text>
+
+    <rect x="30" y="542" width="276" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="168" y="562" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e40af">Stage Root-Cause Diagnosis</text>
+    <text x="168" y="580" text-anchor="middle" font-size="10.5" fill="#334155">Locates failing stage from trace &amp; Issue guidance</text>
+    <text x="168" y="596" text-anchor="middle" font-size="10" fill="#64748b">(1. Input / 2. CAPP / 3. CAM / 4. Sim / 5. Solid)</text>
+
+    <rect x="338" y="542" width="356" height="68" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="516" y="562" text-anchor="middle" font-size="11.8" font-weight="700" fill="#92400e">Algorithm &amp; Code Fix in Isolated Worktree</text>
+    <text x="516" y="580" text-anchor="middle" font-size="10.5" fill="#1e293b">Fixes upstream logic without relaxing gate tolerances</text>
+    <text x="516" y="596" text-anchor="middle" font-size="10" fill="#64748b">Zero interference with running Layer 1 production</text>
+
+    <rect x="726" y="542" width="342" height="68" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="897" y="562" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f766e">Real CNC Simulator Regression + PR</text>
+    <text x="897" y="580" text-anchor="middle" font-size="10.5" fill="#1e293b">Unit &amp; reach tests + mandatory real CNC sim for CAM</text>
+    <text x="897" y="596" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Submits PR only after full serial-gate verification</text>
+
+    <path d="M306 576 H333" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+    <path d="M694 576 H721" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
   </g>
 </svg>
