@@ -72,12 +72,12 @@
 
       <div class="hero-actions">
         <a href="#three-layer" class="btn btn-primary" id="cta-explore-arch">
-          <span class="lang-ja">全体アーキテクチャを見る</span>
-          <span class="lang-en">Explore Architecture</span>
+          <span class="lang-ja">3層アーキテクチャを見る</span>
+          <span class="lang-en">Explore 3-Layer Architecture</span>
         </a>
-        <a href="#contact" class="btn btn-secondary" id="cta-contact-top">
-          <span class="lang-ja">お問い合わせ</span>
-          <span class="lang-en">Contact</span>
+        <a href="#capp-cam" class="btn btn-secondary" id="cta-explore-capp">
+          <span class="lang-ja">線織面優先CAPP / CAMを見る</span>
+          <span class="lang-en">Ruled-First CAPP &amp; CAM</span>
         </a>
       </div>
 
@@ -306,18 +306,18 @@
       </div>
 
       <figure class="diagram-card">
-        <img src="img/architecture_ja.svg" alt="3レイヤー全体アーキテクチャ図" class="diagram-img lang-ja">
-        <img src="img/architecture_en.svg" alt="3-Layer System Architecture Diagram" class="diagram-img lang-en">
+        <img src="img/architecture_ja.svg" alt="図1：視点A ジョブ生成・直列品質ゲートパイプラインと自己改善ループ（上：Layer 1 ／ 中：Git・CI ／ 下：Layer 2）" class="diagram-img lang-ja">
+        <img src="img/architecture_en.svg" alt="Fig. 1: View A — Machining Pipeline, Serial Quality Gates & Self-Improvement Loop (Top: Layer 1 / Middle: Git & CI / Bottom: Layer 2)" class="diagram-img lang-en">
         <figcaption>
-          <span class="lang-ja">図1：直列品質ゲートを備えた決定論的パイプライン（Layer 1）と、Git Issue・自動回帰CIを介した自己改善ループ（Layer 2）。すべて個人環境・OSS・公開データのみで構築。</span>
-          <span class="lang-en">Fig. 1: Deterministic machining &amp; serial quality-gate pipeline (Layer 1) connected to an isolated AI engineering &amp; simulator-regression loop (Layer 2) via Git Issues and Pull CD. Built purely on open-source software and public specifications.</span>
+          <span class="lang-ja"><strong>図1（視点A：データ処理と直列品質ゲートの流れ）</strong> — 上段を Layer 1（本番パイプライン ①〜⑥）、中段を Git / CI 正本、下段を Layer 2（AI自己改善）で統一。いずれかの橙ゲートで不成立なら公差を緩めず証跡を送出し、Layer 2 で該当段階を改修・実シム回帰検証します。</span>
+          <span class="lang-en"><strong>Fig. 1 (View A: Data Processing &amp; Serial Quality-Gate Flow)</strong> — Unified top-to-bottom layout: Layer 1 (Production Pipeline Stages 1–6) at top, Git / CI Hub in middle, and Layer 2 (AI Self-Improvement) at bottom. Any orange gate rejection halts without relaxing tolerances and triggers targeted stage repair in Layer 2.</span>
         </figcaption>
       </figure>
 
       <div class="layer-cards">
         <article class="layer-card layer-1">
           <div class="layer-header">
-            <span class="layer-badge badge-teal">Layer 1 · Production</span>
+            <span class="layer-badge badge-teal">Layer 1 · Production (Top)</span>
             <h3>
               <span class="lang-ja">決定論的コア加工・実検証ランタイム</span>
               <span class="lang-en">Deterministic Machining &amp; Verification Runtime</span>
@@ -331,7 +331,7 @@
 
         <article class="layer-card layer-git">
           <div class="layer-header">
-            <span class="layer-badge badge-slate">Git &amp; CI Layer</span>
+            <span class="layer-badge badge-slate">Git &amp; CI Layer (Middle)</span>
             <h3>
               <span class="lang-ja">要求受付・規約ガードレール・リリース正本</span>
               <span class="lang-en">Canonical Intake, Guardrails &amp; Release Hub</span>
@@ -345,7 +345,7 @@
 
         <article class="layer-card layer-2">
           <div class="layer-header">
-            <span class="layer-badge badge-blue">Layer 2 · AI + CI</span>
+            <span class="layer-badge badge-blue">Layer 2 · AI + CI (Bottom)</span>
             <h3>
               <span class="lang-ja">隔離開発ワークスペース＆実シミュレータ回帰検証</span>
               <span class="lang-en">Isolated AI Workspace &amp; Simulator Regression</span>
@@ -359,11 +359,11 @@
       </div>
 
       <figure class="diagram-card" style="margin-top: 28px;">
-        <img src="img/deployment_ja.svg" alt="3レイヤー運用・デプロイメント構成図" class="diagram-img lang-ja">
-        <img src="img/deployment_en.svg" alt="3-Layer Operations and Pull CD Topology" class="diagram-img lang-en">
+        <img src="img/deployment_ja.svg" alt="図2：視点B サーバー／プロセス配備と運用構成（図1と同一の上：Layer 1 ／ 中：Git・CI ／ 下：Layer 2 配置）" class="diagram-img lang-ja">
+        <img src="img/deployment_en.svg" alt="Fig. 2: View B — Runtime Services & Server Deployment Topology (Same Top/Middle/Bottom 3-Layer Alignment)" class="diagram-img lang-en">
         <figcaption>
-          <span class="lang-ja">図2：単一ホスト分離構成でも、オンプレ／クラウド本番サーバー＋別開発マシン構成でも同一アーキテクチャでスケールする製造向けCI/CDトポロジ。</span>
-          <span class="lang-en">Fig. 2: Manufacturing CI/CD topology scaling identically from single-host directory isolation to distributed production-server + remote development workstation setups.</span>
+          <span class="lang-ja"><strong>図2（視点B：サーバー／プロセス配備とCI/CD運用構成）</strong> — 図1と同じ上下3層配置のまま、「どのサービス・VM・デーモンがどこで稼働し、どう通信・デプロイするか」を示したシステム配備図。開発環境（Layer 2）を停止・切り離しても本番稼働（Layer 1）には一切影響しません。</span>
+          <span class="lang-en"><strong>Fig. 2 (View B: Runtime Services &amp; Server Deployment Topology)</strong> — Uses the exact same 3-layer vertical layout as Fig. 1 to show which processes, KVM VMs, and sync daemons run where. Layer 2 can go completely offline without affecting Layer 1 production jobs.</span>
         </figcaption>
       </figure>
     </div>
@@ -690,32 +690,13 @@
     </div>
   </section>
 
-  <!-- ==================== CONTACT ==================== -->
-  <section id="contact" class="section section-contact">
-    <div class="container contact-inner">
-      <div>
-        <h2>
-          <span class="lang-ja">ステータス・お問い合わせ</span>
-          <span class="lang-en">Status &amp; Contact</span>
-        </h2>
-        <p>
-          <span class="lang-ja">本ページは個人のPC・オープンソースソフトウェア・公開規格データのみで構築している技術検証プロトタイプのアーキテクチャ概要です。技術的な議論・デモ・ご質問などはお気軽にご連絡ください。</span>
-          <span class="lang-en">This page summarizes an independent R&amp;D prototype built entirely with personal hardware, open-source software, and public standards. Feel free to reach out for technical discussions, architecture details, or demonstrations.</span>
-        </p>
-      </div>
-      <a class="btn btn-primary" id="cta-contact-mail" href="mailto:u210329d@gmail.com?subject=Autonomous%20CNC%20Architecture%20Inquiry">
-        <span class="lang-ja">メールで連絡する</span>
-        <span class="lang-en">Get in Touch</span>
-      </a>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>
-      <span class="lang-ja">© Autonomous CNC Digital-Twin &amp; Job Generation Architecture — Built on Open Standards &amp; Open Source.</span>
-      <span class="lang-en">© Autonomous CNC Digital-Twin &amp; Job Generation Architecture — Built on Open Standards &amp; Open Source.</span>
+      <span class="lang-ja">Autonomous CNC Digital-Twin &amp; Job Generation Architecture — Independent R&amp;D Prototype Built on Open Standards &amp; Open Source.</span>
+      <span class="lang-en">Autonomous CNC Digital-Twin &amp; Job Generation Architecture — Independent R&amp;D Prototype Built on Open Standards &amp; Open Source.</span>
     </span>
     <a href="#top" id="footer-back-top">
       <span class="lang-ja">トップへ戻る ↑</span>
