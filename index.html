@@ -299,18 +299,18 @@
             <span class="lang-en">3-Layer Architecture: Production Runtime, Git/CI Hub &amp; AI Evolution</span>
           </h2>
           <p class="section-sub">
-            <span class="lang-ja">本番ランタイムの安定性（決定論的実行・コード自動書換ゼロ）と、AI＋自動回帰CIによる継続的なソフトウェア自己改善を疎結合に両立します。</span>
-            <span class="lang-en">Decouples deterministic 24/7 job execution (zero self-modifying code in production) from autonomous AI bug-fixing and simulator-backed CI/CD.</span>
+            <span class="lang-ja">本番ランタイムの安定性（決定論的実行・コード自動書換ゼロ）を守りながら、<strong>① 品質ゲートの不成立証跡からの自動修復</strong>と、<strong>② 人間の自然言語による改善要望（Web 3D チャット／Issue コメント）からの機能追加・アルゴリズム改善</strong>の2系統でソフトウェア自体を継続進化させます。</span>
+            <span class="lang-en">Preserves deterministic 24/7 job execution (zero self-modifying code in production) while continuously evolving the software via two triggers: <strong>(1) automatic gate-failure traces</strong> and <strong>(2) natural-language improvement requests from operators and engineers</strong>.</span>
           </p>
         </div>
       </div>
 
       <figure class="diagram-card">
-        <img src="img/architecture_ja.svg" alt="図1：3層分離とV字のジョブ生成・直列品質ゲートパイプライン（上：Layer 2 ／ 中：Git・CI ／ 下：Layer 1）" class="diagram-img lang-ja">
-        <img src="img/architecture_en.svg" alt="Fig. 1: 3-Layer Separation & V-Model Machining / Serial Quality-Gate Pipeline (Top: Layer 2 / Middle: Git & CI / Bottom: Layer 1)" class="diagram-img lang-en">
+        <img src="img/architecture_ja.svg" alt="図1：3層分離とV字パイプライン・自然言語／失敗証跡からの自己改善ループ（上：Layer 2 ／ 中：Git・CI ／ 下：Layer 1）" class="diagram-img lang-ja">
+        <img src="img/architecture_en.svg" alt="Fig. 1: 3-Layer Separation, V-Model Pipeline & Dual Self-Improvement Loop (Natural-Language Requests + Gate Failure Traces)" class="diagram-img lang-en">
         <figcaption>
-          <span class="lang-ja"><strong>図1：3層分離とV字のジョブ生成・直列品質ゲートパイプライン</strong> — V字の左斜辺で設計形状から工程計画・NCプログラムへ分解し、最下部の専用KVM内実CNCシミュレータ実行を経て、右斜辺で実捕捉軌跡から3D形状再構成・公差／効率 η を実証します。いずれかの橙ゲートで不成立なら公差を緩めず証跡を Git Issue へ起票し、隔離された Layer 2 で該当段階を改修・実シム回帰検証した上で Pull CD 配信します。</span>
-          <span class="lang-en"><strong>Fig. 1: 3-Layer Separation &amp; V-Model Machining / Serial Quality-Gate Pipeline</strong> — The left arm decomposes CAD into CAPP and CAM, the bottom apex executes the KVM-isolated real CNC simulator, and the right arm reconstructs 3D stock from captured trajectories to verify tolerances and efficiency η. Any orange gate rejection files a diagnostic Git Issue so Layer 2 can repair and regression-test the failing stage before Pull CD.</span>
+          <span class="lang-ja"><strong>図1：3層分離とV字パイプライン・2系統の自己改善ループ</strong> — V字の左斜辺で設計形状から工程計画・NCへ分解し、最下部の実CNCシミュレータ実行を経て、右斜辺で実捕捉軌跡から3D形状再構成・公差／効率 η を実証します。橙ゲートの不成立証跡（赤破線）だけでなく、<strong>評価者・現場からの自然言語の改善要望チャット（左下の紫実線）も Git Issue へ起票され、Layer 2 がコード改修・実シム回帰検証を行って Pull CD でシステムを更新</strong>します。</span>
+          <span class="lang-en"><strong>Fig. 1: 3-Layer Separation, V-Model Pipeline &amp; Dual Improvement Loop</strong> — The V-pipeline decomposes CAD into CAPP/CAM (left arm), runs the isolated real CNC simulator (apex), and verifies 3D tolerances &amp; efficiency η (right arm). Alongside orange gate failure traces (red dashed), <strong>natural-language improvement requests from Web 3D review chat (purple solid) file Git Issues so Layer 2 upgrades the codebase, passes real-simulator CI, and ships via Pull CD</strong>.</span>
         </figcaption>
       </figure>
 
@@ -319,13 +319,13 @@
           <div class="layer-header">
             <span class="layer-badge badge-blue">Layer 2 · AI + CI (Top)</span>
             <h3>
-              <span class="lang-ja">隔離開発ワークスペース＆実シミュレータ回帰検証</span>
-              <span class="lang-en">Isolated AI Workspace &amp; Simulator Regression</span>
+              <span class="lang-ja">自然言語要望＆失敗証跡からの隔離改修・回帰検証</span>
+              <span class="lang-en">NL- &amp; Trace-Driven AI Upgrade + Simulator CI</span>
             </h3>
           </div>
           <p>
-            <span class="lang-ja">Open Issueと失敗証跡を受領し、隔離worktree上で原因段階の特定とコード修正を実施（開発環境を停止・切り離しても本番稼働には一切影響しません）。単体テスト・B-Rep到達分割回帰に加え、<strong>CAM変更時は実CNCシミュレータ完走・品質ゲート合格を必須化</strong>し、全CI合格後にPull CD（自動ロールバック付）でLayer 1へ配信します。</span>
-            <span class="lang-en">Pulls open Issues into an isolated git worktree to patch CAPP/CAM code (can go offline anytime without affecting Layer 1). Enforces unit tests, B-Rep reach regression, and <strong>mandatory real CNC simulator verification for CAM changes</strong>, delivering green builds to Layer 1 via Pull CD with automatic rollback.</span>
+            <span class="lang-ja"><strong>自然言語で書かれた改善要望・人間コメント</strong>およびゲート不成立証跡を受領し、隔離worktree上で該当段階（CAPP／CAM／UI／検証器）の機能追加・コード改修を実施。単体テスト・到達分割回帰に加え、<strong>CAM変更時は実CNCシミュレータ完走・品質ゲート合格を必須化</strong>し、全CI合格後にPull CD配信します。</span>
+            <span class="lang-en">Ingests <strong>natural-language improvement requests, human Issue comments</strong>, and gate failure traces into an isolated git worktree to upgrade CAPP/CAM/UI code. Enforces unit tests, reach regression, and <strong>mandatory real CNC simulator verification for CAM edits</strong> before Pull CD.</span>
           </p>
         </article>
 
@@ -333,13 +333,13 @@
           <div class="layer-header">
             <span class="layer-badge badge-slate">Git &amp; CI Layer (Middle)</span>
             <h3>
-              <span class="lang-ja">要求受付・規約ガードレール・リリース正本</span>
-              <span class="lang-en">Canonical Intake, Guardrails &amp; Release Hub</span>
+              <span class="lang-ja">自然言語要望・証跡の受付正本＆自動ガードレール</span>
+              <span class="lang-en">Canonical NL / Trace Intake &amp; Automated Guardrails</span>
             </h3>
           </div>
           <p>
-            <span class="lang-ja">ゲート不成立証跡やWeb UIからの改善要望を重複なくIssueへ自動起票。人間はIssue上の優先度付け・コメント指示・却下（Close）で大局を統制します。PRには「保護パス変更禁止・自前Gコードパーサー禁止・テスト削除/skip禁止」の自動ガードレールと回帰CIを強制します。</span>
-            <span class="lang-en">De-duplicates failure traces and operator chat feedback into canonical Git Issues where humans steer priorities or close unwanted items. Enforces automated PR guardrails (forbidding custom G-code parsers, protected-path edits, or skipped tests) before merge.</span>
+            <span class="lang-ja">Web 3D Studio上の<strong>自然言語改善チャット要望</strong>とゲート不成立証跡を重複なくIssueへ自動起票。人間は自然言語のコメント指示・優先度変更・却下（Close）で大局を統制し、PRには「保護パス変更禁止・自前Gコードパーサー禁止・テストskip禁止」の機械的ガードレールを強制します。</span>
+            <span class="lang-en">Consolidates <strong>natural-language chat requests from Web 3D review</strong> and gate failure traces into de-duplicated Git Issues where humans steer via plain-language comments, priorities, or close actions, backed by strict automated PR guardrails.</span>
           </p>
         </article>
 
@@ -347,13 +347,13 @@
           <div class="layer-header">
             <span class="layer-badge badge-teal">Layer 1 · Production (Bottom)</span>
             <h3>
-              <span class="lang-ja">決定論的V字加工・実シム直列検証ランタイム</span>
-              <span class="lang-en">Deterministic V-Model Machining &amp; Verification Runtime</span>
+              <span class="lang-ja">決定論的V字加工ランタイム＋3D確認・要望チャット</span>
+              <span class="lang-en">Deterministic V-Pipeline + Web 3D Review Chat</span>
             </h3>
           </div>
           <p>
-            <span class="lang-ja">固定リリースのみで24時間常駐稼働（Web 3D Studio・常駐ワーカー・専用KVM分離VM）し、本番環境でのソースコード自動書き換えを一切禁止。V字の左斜辺（STEP投入→CAPP→OCC CAM）、最下部（LinuxCNC-sim実行）、右斜辺（実軌跡捕捉→OpenVDB品質ゲート）を再現性100%で実行します。</span>
-            <span class="lang-en">Runs pinned releases 24/7 (Web 3D Studio, persistent worker, and KVM-isolated simulator VM) with self-modification strictly disabled. Executes the V-model pipeline—left arm (STEP → CAPP → OCC CAM), apex (LinuxCNC-sim), and right arm (trajectory capture → OpenVDB 3D quality gates)—with 100% reproducibility.</span>
+            <span class="lang-ja">固定リリースのみで24時間常駐稼働し、本番環境上での直接コード書き換えを一切禁止。V字パイプライン（STEP投入→CAPP→OCC CAM→LinuxCNC-sim捕捉→OpenVDB品質ゲート）を再現性100%で実行しつつ、評価者が3D切削結果を見ながら<strong>自然言語で改善要望を送れるチャット窓口</strong>を備えます。</span>
+            <span class="lang-en">Runs pinned releases 24/7 with direct code self-modification disabled. Executes the V-model pipeline with 100% reproducibility while providing a <strong>Web 3D review &amp; natural-language feedback chat</strong> so operators can request system improvements directly alongside simulation results.</span>
           </p>
         </article>
       </div>
