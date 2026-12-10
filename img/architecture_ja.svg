@@ -13,7 +13,7 @@
     <rect x="14" y="10" width="1072" height="36" rx="12" fill="#1d4ed8"/>
     <rect x="14" y="34" width="1072" height="12" fill="#1d4ed8"/>
     <text x="32" y="34" font-size="14" font-weight="700" fill="#ffffff">Layer 2（AI 自己改善 ＋ ローカル回帰 CI）：隔離開発ワークスペース</text>
-    <text x="1066" y="34" text-anchor="end" font-size="10.8" fill="#dbeafe">視点A：V字の生成・直列検証パイプライン（図2と上下統一）</text>
+    <text x="1066" y="34" text-anchor="end" font-size="10.8" fill="#dbeafe">開発環境を停止・切り離しても Layer 1 本番稼働には影響ゼロ</text>
 
     <rect x="30" y="56" width="320" height="64" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
     <text x="190" y="76" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1e40af">1. Open Issue・失敗証跡を受領</text>
@@ -43,7 +43,7 @@
     <rect x="14" y="168" width="1072" height="106" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
     <rect x="14" y="168" width="1072" height="34" rx="12" fill="#0f172a"/>
     <rect x="14" y="190" width="1072" height="12" fill="#0f172a"/>
-    <text x="32" y="190" font-size="14" font-weight="700" fill="#ffffff">Git / CI Layer：要求受付・自動ガードレール・リリース正本（図2と共通）</text>
+    <text x="32" y="190" font-size="14" font-weight="700" fill="#ffffff">Git / CI Layer：要求受付・自動ガードレール・リリース正本</text>
     <text x="1066" y="190" text-anchor="end" font-size="10.8" fill="#cbd5e1">人間の統制点（Issue 優先度・指示・Close）と機械的品質審査</text>
 
     <rect x="30" y="210" width="332" height="54" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
