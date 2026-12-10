@@ -132,15 +132,15 @@
 
     <rect fill="#ffffff" stroke="#2563eb" stroke-width="1.7" x="168" y="470" width="256" height="48" rx="8" />
     <text x="296" y="490" text-anchor="middle" font-size="13.8" fill="#1e3a8a" font-weight="700">2. Process Planning (CAPP)</text>
-    <text x="296" y="508" text-anchor="middle" font-size="10.4" fill="#334155">Ruled-surface priority &amp; B-Rep split</text>
+    <text x="296" y="508" text-anchor="middle" font-size="10.4" fill="#334155">Exact B-Rep analysis, setups &amp; reach split</text>
 
     <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.7" x="168" y="528" width="256" height="48" rx="8" />
-    <text x="296" y="548" text-anchor="middle" font-size="13.8" fill="#9a3412" font-weight="700">Feasibility &amp; Flank Gate</text>
-    <text x="296" y="566" text-anchor="middle" font-size="10.4" fill="#334155">Flank check, reach, clamping, order</text>
+    <text x="296" y="548" text-anchor="middle" font-size="13.8" fill="#9a3412" font-weight="700">Process Feasibility Gate</text>
+    <text x="296" y="566" text-anchor="middle" font-size="10.4" fill="#334155">Tool reach, workholding &amp; sequence check</text>
 
     <rect fill="#ffffff" stroke="#2563eb" stroke-width="1.7" x="300" y="586" width="240" height="48" rx="8" />
     <text x="420" y="606" text-anchor="middle" font-size="13.8" fill="#1e3a8a" font-weight="700">3. NC Generation (CAM)</text>
-    <text x="420" y="624" text-anchor="middle" font-size="10.4" fill="#334155">Custom OCC CAM (3+2/Flank/5x/Turn)</text>
+    <text x="420" y="624" text-anchor="middle" font-size="10.4" fill="#334155">Custom OCC CAM (3x / 3+2 / 5-Axis / Turn)</text>
 
     <rect fill="#fff7ed" stroke="#f59e0b" stroke-width="1.7" x="300" y="644" width="240" height="48" rx="8" />
     <text x="420" y="664" text-anchor="middle" font-size="13.8" fill="#9a3412" font-weight="700">Toolpath Gate</text>

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Self-Improving Autonomous CNC Machining Architecture | 自己改善する全自動加工システム</title>
-<meta name="description" content="Architecture for self-improving autonomous CNC job generation: STEP AP242 B-Rep input, ruled-surface-first CAPP & Open CASCADE CAM, real CNC simulator trajectory capture, OpenVDB quality gates, and a 3-layer CI/CD loop.">
+<meta name="description" content="Architecture for self-improving autonomous CNC job generation: STEP AP242 B-Rep input, Open CASCADE CAPP/CAM, real CNC simulator trajectory capture, OpenVDB quality gates, and rapid natural-language-driven CI/CD software evolution.">
 <meta property="og:title" content="Self-Improving Autonomous CNC Machining Architecture">
-<meta property="og:description" content="End-to-end CNC job generation from STEP B-Rep to real CNC simulator verification, OpenVDB quality gates, and Git-governed AI self-improvement.">
+<meta property="og:description" content="End-to-end CNC job generation from STEP B-Rep to real CNC simulator verification, OpenVDB quality gates, and rapid requirement-driven AI software evolution.">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -29,12 +29,12 @@
         <span class="lang-en">I/O Standards</span>
       </a>
       <a href="#three-layer" id="nav-layers">
-        <span class="lang-ja">3層アーキテクチャ</span>
+        <span class="lang-ja">3層自己改善ループ</span>
         <span class="lang-en">3-Layer Loop</span>
       </a>
       <a href="#capp-cam" id="nav-capp">
-        <span class="lang-ja">線織面優先CAPP/CAM</span>
-        <span class="lang-en">Ruled-First CAM</span>
+        <span class="lang-ja">工程計画・独自CAM</span>
+        <span class="lang-en">B-Rep CAPP &amp; CAM</span>
       </a>
       <a href="#verification" id="nav-gates">
         <span class="lang-ja">実機相当検証・品質ゲート</span>
@@ -62,22 +62,22 @@
         <span class="lang-en">SYSTEM ARCHITECTURE &amp; TECHNICAL OVERVIEW</span>
       </p>
       <h1>
-        <span class="lang-ja">自己改善する全自動加工システム<br><span class="h1-sub">デジタルツイン検証と3層CI/CDによる加工ジョブ自動生成アーキテクチャ</span></span>
-        <span class="lang-en">Self-Improving Autonomous CNC Job Generation<br><span class="h1-sub">Digital-Twin Verification &amp; 3-Layer CI/CD Architecture</span></span>
+        <span class="lang-ja">自己改善する全自動加工システム<br><span class="h1-sub">現場の要望とデジタルツイン検証から高速・柔軟に進化するジョブ生成基盤</span></span>
+        <span class="lang-en">Self-Improving Autonomous CNC Job Generation<br><span class="h1-sub">Rapid, Flexible Software Evolution Driven by Feedback &amp; Digital-Twin Gates</span></span>
       </h1>
       <p class="hero-lead">
-        <span class="lang-ja">3D CAD（STEP ISO 10303-242）を入力として、<strong>線織面（Ruled Surface）優先の工程計画</strong>、<strong>独自 Open CASCADE B-Rep CAM</strong>、<strong>実CNCシミュレータによる動作軌跡捕捉</strong>、<strong>OpenVDB連続掃引による定量品質ゲート</strong>までを一気通貫で自動実行。さらに本番実行層とAI開発層をGit/CIで分離し、デグレードを防ぎながらソフトウェア自体が継続的に自己改善する個人技術検証アーキテクチャです。</span>
-        <span class="lang-en">An end-to-end architecture that ingests 3D CAD (STEP ISO 10303-242) and automates <strong>ruled-surface-first process planning</strong>, <strong>custom Open CASCADE B-Rep CAM</strong>, <strong>actual trajectory capture in an isolated CNC simulator</strong>, and <strong>OpenVDB volumetric quality gates</strong>—coupled with a Git-governed 3-layer CI/CD loop for regression-free autonomous self-improvement.</span>
+        <span class="lang-ja">3D CAD（STEP ISO 10303-242）から<strong>工程計画（CAPP）・独自 Open CASCADE CAM・実CNCシミュレータ軌跡捕捉・OpenVDB定量品質ゲート</strong>までを一気通貫で自動実行。本番実行層とAI開発層をGit/CIで分離することで、<strong>現場からの自然言語要望や不成立証跡を受けて高速・柔軟に機能追加・改修しつつ、実シム回帰検証でデグレードを防ぐ</strong>ソフトウェア開発アーキテクチャです。</span>
+        <span class="lang-en">An end-to-end architecture automating <strong>process planning (CAPP), custom Open CASCADE CAM, real CNC simulator trajectory capture, and OpenVDB volumetric quality gates</strong> from STEP AP242—decoupling production runtime from an AI/CI engineering loop so <strong>new operator requirements and fixes ship rapidly without regressions</strong>.</span>
       </p>
 
       <div class="hero-actions">
         <a href="#three-layer" class="btn btn-primary" id="cta-explore-arch">
-          <span class="lang-ja">3層アーキテクチャを見る</span>
-          <span class="lang-en">Explore 3-Layer Architecture</span>
+          <span class="lang-ja">3層自己改善アーキテクチャを見る</span>
+          <span class="lang-en">Explore 3-Layer Evolution Loop</span>
         </a>
-        <a href="#capp-cam" class="btn btn-secondary" id="cta-explore-capp">
-          <span class="lang-ja">線織面優先CAPP / CAMを見る</span>
-          <span class="lang-en">Ruled-First CAPP &amp; CAM</span>
+        <a href="#verification" class="btn btn-secondary" id="cta-explore-gates">
+          <span class="lang-ja">実シム検証・品質ゲートを見る</span>
+          <span class="lang-en">View Real-Sim Quality Gates</span>
         </a>
       </div>
 
@@ -91,12 +91,12 @@
         </div>
         <div class="metric-item">
           <dt>
-            <span class="lang-ja">幾何解析・経路生成</span>
-            <span class="lang-en">Geometry &amp; Toolpath</span>
+            <span class="lang-ja">高速・柔軟な改善サイクル</span>
+            <span class="lang-en">Rapid Requirement Loop</span>
           </dt>
           <dd>
-            <span class="lang-ja">B-Rep直接解析 ＋ 線織面側面優先</span>
-            <span class="lang-en">Exact B-Rep + Flank-First CAM</span>
+            <span class="lang-ja">自然言語要望＆失敗証跡 → 自動改修</span>
+            <span class="lang-en">NL Requests &amp; Traces → CI Patch</span>
           </dd>
         </div>
         <div class="metric-item">
@@ -111,8 +111,8 @@
         </div>
         <div class="metric-item">
           <dt>
-            <span class="lang-ja">運用・改善モデル</span>
-            <span class="lang-en">Operations &amp; Evolution</span>
+            <span class="lang-ja">運用・デグレード防止</span>
+            <span class="lang-en">Safe Delivery</span>
           </dt>
           <dd>
             <span class="lang-ja">Layer 1 / Git・CI / Layer 2 分離</span>
@@ -277,8 +277,8 @@
                   <span class="lang-en">Unambiguous win/loss outcome evaluated automatically at termination</span>
                 </td>
                 <td>
-                  <span class="lang-ja">過切削・削り残し［mm］、ホルダ／治具3D干渉、側面加工漏れ、理想サイクルタイム比 η を直列ゲートで厳密判定</span>
-                  <span class="lang-en">Serial gates strictly evaluate overcut/rest stock [mm], 3D holder/fixture collisions, flank coverage, and cycle-time efficiency η</span>
+                  <span class="lang-ja">過切削・削り残し［mm］、ホルダ／治具3D干渉、理想サイクルタイム比 η を直列ゲートで厳密判定</span>
+                  <span class="lang-en">Serial gates strictly evaluate overcut/rest stock [mm], 3D holder/fixture collisions, and cycle-time efficiency η</span>
                 </td>
               </tr>
             </tbody>
@@ -360,42 +360,33 @@
     </div>
   </section>
 
-  <!-- ==================== 3. RULED-SURFACE-FIRST CAPP & OCC CAM ==================== -->
+  <!-- ==================== 3. FLEXIBLE B-REP CAPP & OCC CAM ==================== -->
   <section id="capp-cam" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-num">03</span>
         <div>
           <h2>
-            <span class="lang-ja">線織面（Ruled Surface）優先の工程計画と独自 B-Rep CAM</span>
-            <span class="lang-en">Ruled-Surface-First Process Planning &amp; Custom B-Rep CAM</span>
+            <span class="lang-ja">要望に応じて柔軟に拡張できる工程計画（CAPP）と独自 B-Rep CAM</span>
+            <span class="lang-en">Extensible B-Rep Process Planning (CAPP) &amp; Standalone CAM</span>
           </h2>
           <p class="section-sub">
-            <span class="lang-ja">除去体積だけで加工方向を選ぶと、本来エンドミル側面で美しく仕上げられる壁面までボール等高線加工になりがちです。本設計ではSTEPのB-Rep曲面定義を直接解析し、「側面加工ファースト」で段取りと領域分割を決定します。</span>
-            <span class="lang-en">Volume-only direction picking often degrades clean walls into slow ball-end contouring. By inspecting exact STEP B-Rep surface definitions without mesh approximation, the planner prioritizes end-mill flank machining first.</span>
+            <span class="lang-ja">商用・外部デスクトップCADのブラックボックスに依存せず、Open CASCADEカーネル上で幾何解析・段取り計画・工具経路生成をすべて自前のモジュールとして構築。現場からの要望や新しい加工戦略をAI＋CIループで即座に組み込める柔軟な設計としています。</span>
+            <span class="lang-en">Built directly on the Open CASCADE B-Rep kernel without black-box desktop CAD dependencies, allowing new machining strategies, workholding rules, and operator requests to be added and regression-tested rapidly.</span>
           </p>
         </div>
       </div>
-
-      <figure class="diagram-card">
-        <img src="img/ruled_surface_ja.svg" alt="線織面優先の方向割当とB-Rep分割・Flank Gate" class="diagram-img lang-ja">
-        <img src="img/ruled_surface_en.svg" alt="Ruled-Surface-First Direction Assignment and Flank Gate" class="diagram-img lang-en">
-        <figcaption>
-          <span class="lang-ja">図2：STEP B-Repからの線織面抽出 → 工具組立の厳密干渉証明に基づくCP-SAT方向最適化 → 側面帯（band）保全付きB-Rep到達分割とFlank Gate。</span>
-          <span class="lang-en">Fig. 2: Direct B-Rep ruled-surface extraction → CP-SAT setup solver backed by full tool-assembly collision proofs → flank-band preservation and mandatory Flank Gate.</span>
-        </figcaption>
-      </figure>
 
       <div class="feature-grid">
         <div class="feature-card">
           <div class="feature-kicker">Direct B-Rep Analytics</div>
           <h3>
-            <span class="lang-ja">フィッティングなしのB-Rep直接解析・旋削／ミル割当</span>
+            <span class="lang-ja">メッシュ近似なしのB-Rep直接解析・旋削／ミル自動分担</span>
             <span class="lang-en">Exact B-Rep Inspection &amp; Mill-Turn Split</span>
           </h3>
           <p>
-            <span class="lang-ja">平面・円筒・押出・次数1 B-spline・円錐などの母線方向をSTEPから直接読取。回転対称部は回転射影によって旋削（Turning）とミル加工へ自動分担します。</span>
-            <span class="lang-en">Reads rulings directly from analytic planes, cylinders, extrusions, and degree-1 B-splines while rotational projection automatically partitions turning vs. milling stock.</span>
+            <span class="lang-ja">STEPの厳密なB-Rep曲面・トポロジ・公差を直接解析して加工フィーチャとアクセス方向を抽出。回転対称部は回転射影によって旋削（Turning）とミル加工へ自動分担します。</span>
+            <span class="lang-en">Inspects exact STEP B-Rep topology and tolerances directly without mesh approximation, automatically partitioning rotational stock between turning and milling.</span>
           </p>
         </div>
 
@@ -418,8 +409,8 @@
             <span class="lang-en">Standalone Open CASCADE (OCP) CAM</span>
           </h3>
           <p>
-            <span class="lang-ja">外部デスクトップCADへの依存を撤廃し、Open CASCADEカーネル上で3軸・3+2割出し・同一把持内A/C再割出し側面仕上げ・Tスロット・同時5軸・旋削パスを一貫生成します。</span>
-            <span class="lang-en">Eliminates desktop-CAD dependencies with a dedicated Open CASCADE engine supporting 3-axis, 3+2 indexing, in-grip rotary flank re-indexing, T-slot undercuts, simultaneous 5-axis, and turning.</span>
+            <span class="lang-ja">外部デスクトップCADへの依存を撤廃し、Open CASCADEカーネル上で3軸・3+2割出し・Tスロット等のアンダカット・同時5軸・旋削パスを一貫生成。コード全体が透明なためAIによる改修・戦略追加が容易です。</span>
+            <span class="lang-en">Eliminates desktop-CAD dependencies with a transparent Open CASCADE engine supporting 3-axis, 3+2 indexing, T-slot undercuts, simultaneous 5-axis, and turning—ideal for rapid AI-driven extension.</span>
           </p>
         </div>
 
@@ -449,8 +440,8 @@
             <span class="lang-en">Real CNC Simulator Capture &amp; Serial Quality / Efficiency Gates</span>
           </h2>
           <p class="section-sub">
-            <span class="lang-ja">「CAMの内部座標では綺麗に見えたが実機制御ではアラームや過切削が起きる」問題を防ぐため、自前の簡易Gコードパーサーによる検証を規約で禁止し、必ず実CNC制御シミュレータの実行捕捉軌跡から形状を再構成します。</span>
-            <span class="lang-en">To eliminate gaps between idealized CAM paths and controller behavior, custom G-code parsers are forbidden for verification. Every job is executed in an isolated CNC controller simulator, and its captured trajectory drives volumetric stock reconstruction.</span>
+            <span class="lang-ja">「高速・柔軟にソフトを改修しても実機で問題を起こさない」ための要が直列品質ゲートです。自前の簡易Gコードパーサーによる検証を規約で禁止し、必ず実CNC制御シミュレータの実行捕捉軌跡から形状を再構成して合否を判定します。</span>
+            <span class="lang-en">Serial quality gates are what make rapid software iteration safe: custom G-code parsers are forbidden for verification, and every job must pass real CNC controller simulation and volumetric stock checks.</span>
           </p>
         </div>
       </div>
@@ -470,12 +461,12 @@
         <div class="pipe-stage">
           <span class="pipe-step">Gate 2</span>
           <h4>
-            <span class="lang-ja">工程成立 &amp; Flank Gate</span>
-            <span class="lang-en">Feasibility &amp; Flank Gate</span>
+            <span class="lang-ja">工程成立ゲート</span>
+            <span class="lang-en">Process Feasibility Gate</span>
           </h4>
           <p>
-            <span class="lang-ja">線織面の側面加工漏れ検査、把持安定性、工具到達・順序検証</span>
-            <span class="lang-en">Zero ball-fallback on flankable faces, clamping &amp; reach check</span>
+            <span class="lang-ja">工具組立の到達性、クランプ把持安定性、工程前後順序の検証</span>
+            <span class="lang-en">Tool-assembly reach, workholding stability &amp; precedence check</span>
           </p>
         </div>
         <div class="pipe-stage">
@@ -586,8 +577,8 @@
             <span class="lang-en">Modular Package Architecture, Tech Stack &amp; Roadmap</span>
           </h2>
           <p class="section-sub">
-            <span class="lang-ja">責務ごとに分離されたワークスペースパッケージとオープンソース基盤で構成し、制御シミュレータや機械モデルのアダプタ差し替えにも対応できる設計としています。</span>
-            <span class="lang-en">Organized into decoupled domain packages on an open-source foundation so controller adapters, machine models, and verification backends remain cleanly pluggable.</span>
+            <span class="lang-ja">責務ごとに分離されたワークスペースパッケージとオープンソース基盤で構成し、制御シミュレータや機械モデルのアダプタ差し替え・高速な機能改修に対応できる設計としています。</span>
+            <span class="lang-en">Organized into decoupled domain packages on an open-source foundation so controller adapters, machine models, and verification backends remain cleanly pluggable and easy to evolve.</span>
           </p>
         </div>
       </div>
@@ -610,8 +601,8 @@
         <div class="pkg-item">
           <code>cam</code>
           <p>
-            <span class="lang-ja">線織面優先CAPP・CP-SAT最適化・B-Rep到達分割・独自OCC CAM</span>
-            <span class="lang-en">Ruled-first CAPP, CP-SAT solver, B-Rep reach split &amp; OCC CAM</span>
+            <span class="lang-ja">B-Rep工程計画（CAPP）・CP-SAT段取り最適化・到達分割・独自OCC CAM</span>
+            <span class="lang-en">B-Rep CAPP, CP-SAT setup solver, reach partitioning &amp; OCC CAM</span>
           </p>
         </div>
         <div class="pkg-item">
