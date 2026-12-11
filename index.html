@@ -295,22 +295,22 @@
         <span class="section-num">02</span>
         <div>
           <h2>
-            <span class="lang-ja">全体アーキテクチャ：本番Webサーバー・Git/CI審査・AI開発の分離構成</span>
-            <span class="lang-en">System Architecture: Production Web Server, Git/CI Hub &amp; AI Engineering</span>
+            <span class="lang-ja">全体アーキテクチャ：フロントエンド・バックエンド・Git/CI・AI開発の分離構成</span>
+            <span class="lang-en">System Architecture: Frontend, Backend Web Server, Git/CI Hub &amp; AI Engineering</span>
           </h2>
           <p class="section-sub">
-            <span class="lang-ja">ブラウザから操作できる常駐<strong>Webサーバー（本番稼働環境）</strong>の安定性（決定論的実行・コード自動書換ゼロ）を守りながら、<strong>① 品質ゲートの不成立証跡からの自動修復</strong>と、<strong>② 人間の自然言語による改善要望（Web 3D チャット／Issue コメント）からの機能追加・アルゴリズム改善</strong>の2系統でソフトウェア自体を高速・柔軟に進化させます。</span>
-            <span class="lang-en">Preserves deterministic 24/7 execution on a browser-accessible <strong>Production Web Server</strong> (zero self-modifying code) while continuously evolving the software via two triggers: <strong>(1) automatic gate-failure traces</strong> and <strong>(2) natural-language improvement requests from operators and engineers</strong>.</span>
+            <span class="lang-ja">ユーザーのブラウザ上で動く<strong>フロントエンド（React / Three.js Web 3D UI）</strong>と、HTTPS越しに処理を担う<strong>バックエンド（本番Webサーバー：FastAPI ＋ 常駐ワーカー ＋ 専用KVM実シム）</strong>を分離。本番稼働の決定論的安定性（コード自動書換ゼロ）を守りながら、<strong>① 品質ゲートの不成立証跡からの自動修復</strong>と、<strong>② 統合チャット／Issueコメントによる自然言語要望からの機能追加・改善</strong>の2系統で高速・柔軟に進化させます。</span>
+            <span class="lang-en">Cleanly separates the browser-side <strong>Frontend (React / Three.js Web 3D UI)</strong> from the HTTPS <strong>Backend (Production Web Server: FastAPI + persistent worker + KVM real simulator)</strong>. Preserves deterministic 24/7 execution (zero self-modifying code) while evolving rapidly via <strong>(1) automatic gate-failure traces</strong> and <strong>(2) natural-language requests from the unified chat and Git Issues</strong>.</span>
           </p>
         </div>
       </div>
 
       <figure class="diagram-card">
-        <img src="img/architecture_ja.svg" alt="図1：本番Webサーバー・Git/CI審査基盤・AI開発環境の分離とV字パイプライン" class="diagram-img lang-ja">
-        <img src="img/architecture_en.svg" alt="Fig. 1: Separation of Production Web Server, Git/CI Governance Hub, and AI Engineering Workspace with V-Model Pipeline" class="diagram-img lang-en">
+        <img src="img/architecture_ja.svg" alt="図1：AI開発環境・Git/CI審査基盤・バックエンド（本番Webサーバー）・フロントエンド（ユーザーブラウザUI）の分離とV字パイプライン" class="diagram-img lang-ja">
+        <img src="img/architecture_en.svg" alt="Fig. 1: Separation of AI Engineering Workspace, Git/CI Governance Hub, Backend Production Web Server, and Browser Frontend with V-Model Pipeline" class="diagram-img lang-en">
         <figcaption>
-          <span class="lang-ja"><strong>図1：本番Webサーバー・Git/CI審査基盤・AI開発環境の分離とV字パイプライン</strong> — 下段の<strong>本番稼働環境（Webサーバー）</strong>はブラウザからHTTPSでアクセスでき、Web 3D UI・常駐ジョブワーカー・専用KVM実CNCシミュレータが一体で稼働します。V字の左斜辺で設計形状から工程計画・NCへ分解し、最下部の実CNCシミュレータ実行を経て、右斜辺で実捕捉軌跡から3D形状再構成・公差／効率 η を実証。実装済みの<strong>統合チャット</strong>は、質問応答・3D画面操作・条件入力・確認付きジョブ再実行をコード非改変で即時処理しつつ、機能追加や不具合修正の要望は Git Issue へ起票して上段のAI開発・改善環境へ連携します。</span>
-          <span class="lang-en"><strong>Fig. 1: Separation of Production Web Server, Git/CI Hub &amp; AI Engineering Workspace</strong> — The bottom <strong>Production Web Server</strong> runs 24/7 over HTTPS, serving the browser-based Web 3D UI alongside a persistent job worker and KVM-isolated real CNC simulator. The V-pipeline decomposes CAD into CAPP/CAM (left arm), runs the real CNC simulator (apex), and verifies 3D tolerances &amp; efficiency η (right arm), while the implemented <strong>Unified Natural-Language Chat</strong> handles live Q&amp;A/ops without touching code and routes feature/fix requests to Git Issues.</span>
+          <span class="lang-ja"><strong>図1：フロントエンド／バックエンド分離構成と自己改善V字パイプライン</strong> — 最下段の<strong>フロントエンド（ユーザーブラウザ）</strong>は認証付きHTTPS越しに<strong>バックエンド（本番Webサーバー）</strong>へ接続し、STEP投入・統合チャット・3D切削ライブ確認を行います。バックエンドはFastAPI API・SQLite WALキュー・常駐ジョブワーカー・専用KVM実CNCシミュレータで構成され、V字左斜辺でCAPP/CAM生成、最下部で実シム捕捉、右斜辺でOpenVDB 3D検証と効率 η を実証。統合チャットは質問応答・3D操作・ジョブ再実行をコード非改変で即時処理しつつ、改修要望のみ Git Issue へ起票して上段のAI開発環境へ連携します。</span>
+          <span class="lang-en"><strong>Fig. 1: Frontend / Backend Split &amp; Self-Improving V-Model Pipeline</strong> — The bottom <strong>Frontend (User Browser)</strong> connects over authenticated HTTPS to the <strong>Backend (Production Web Server)</strong> for STEP upload, unified chat, and live 3D cut playback. The backend combines a FastAPI API, SQLite WAL queue, persistent worker, and KVM-isolated real CNC simulator running the V-pipeline (CAPP/CAM → real sim capture → OpenVDB 3D &amp; efficiency η gates), while the unified chat handles live Q&amp;A/ops without touching code and files code-improvement requests as Git Issues.</span>
         </figcaption>
       </figure>
 
@@ -327,8 +327,8 @@
             </h3>
           </div>
           <p>
-            <span class="lang-ja"><strong>自然言語で書かれた改善要望・人間コメント</strong>およびゲート不成立証跡を受領し、隔離worktree上で該当段階（CAPP／CAM／UI／検証器）の機能追加・コード改修を実施。単体テスト・到達分割回帰に加え、<strong>CAM変更時は実CNCシミュレータ完走・品質ゲート合格を必須化</strong>し、全CI合格後に本番WebサーバーへPull CD配信します。</span>
-            <span class="lang-en">Ingests <strong>natural-language improvement requests, human Issue comments</strong>, and gate failure traces into an isolated git worktree to upgrade CAPP/CAM/UI code. Enforces unit tests, reach regression, and <strong>mandatory real CNC simulator verification for CAM edits</strong> before shipping to the production Web server via Pull CD.</span>
+            <span class="lang-ja"><strong>自然言語で書かれた改善要望・人間コメント</strong>およびゲート不成立証跡を受領し、隔離worktree上でバックエンド（CAPP／CAM／検証器）およびフロントエンドUIを改修。単体テスト・UIビルド・到達分割回帰に加え、<strong>CAM変更時は実CNCシミュレータ完走・品質ゲート合格を必須化</strong>し、全CI合格後にPull CD配信します。</span>
+            <span class="lang-en">Ingests <strong>natural-language improvement requests, human Issue comments</strong>, and gate failure traces into an isolated git worktree to patch backend (CAPP/CAM/gates) and frontend UI code. Enforces unit tests, UI builds, reach regression, and <strong>mandatory real CNC simulator verification for CAM edits</strong> before Pull CD release.</span>
           </p>
         </article>
 
@@ -344,7 +344,7 @@
             </h3>
           </div>
           <p>
-            <span class="lang-ja">統合チャットからの<strong>システム改善・不具合修正要望</strong>（質問や通常操作はIssue化せず即時応答）とゲート不成立証跡を重複なくIssueへ自動起票。人間は自然言語のコメント指示・優先度変更・却下（Close）で大局を統制し、PRには自動ガードレールを強制します。</span>
+            <span class="lang-ja">統合チャットからの<strong>システム改善・不具合修正要望</strong>（質問や通常操作はIssue化せず即時応答）とゲート不成立証跡を重複なくIssueへ自動起票。人間は自然言語コメント・優先度変更・却下（Close）で大局を統制し、PRには自動ガードレールを強制します。</span>
             <span class="lang-en">Consolidates <strong>code-improvement &amp; bug-fix requests from the unified chat</strong> (while Q&amp;A and live UI actions stay Issue-free) and gate failure traces into de-duplicated Git Issues governed by human comments and automated PR guardrails.</span>
           </p>
         </article>
@@ -352,17 +352,34 @@
         <article class="layer-card layer-1">
           <div class="layer-header">
             <span class="layer-badge badge-teal">
-              <span class="lang-ja">下段 · 本番Webサーバー</span>
-              <span class="lang-en">Bottom · Production Web Server</span>
+              <span class="lang-ja">バックエンド · 本番 Web サーバー</span>
+              <span class="lang-en">Backend · Production Web Server</span>
             </span>
             <h3>
-              <span class="lang-ja">常駐Web 3Dサーバー＋V字検証ランタイム＋統合チャット</span>
-              <span class="lang-en">24/7 Web 3D Server + V-Pipeline + Unified Chat</span>
+              <span class="lang-ja">FastAPI API・常駐ワーカー・専用KVM実シムのV字実行基盤</span>
+              <span class="lang-en">FastAPI API, Persistent Worker &amp; KVM Real-Sim V-Pipeline</span>
             </h3>
           </div>
           <p>
-            <span class="lang-ja">認証付きHTTPSの<strong>Webサーバー（FastAPI ＋ React/Three.js Web 3D UI ＋ 常駐ジョブワーカー ＋ 専用KVM実シムVM）</strong>として24時間常駐稼働し、PC・モバイルのブラウザからそのままSTEP投入・3D切削確認が可能。本番環境での直接コード書き換えは一切禁止しつつ、<strong>実装済みの統合チャット</strong>でライブQ&amp;A・操作支援と改修Issue起票を1つの窓口で提供します。</span>
-            <span class="lang-en">Runs 24/7 as an authenticated HTTPS <strong>Web server (FastAPI + React/Three.js Web 3D UI + persistent job worker + KVM simulator VM)</strong> accessible directly from desktop or mobile browsers with zero local install. Keeps direct code self-modification strictly disabled while providing the <strong>implemented unified chatbox</strong> for live Q&amp;A/ops and one-click improvement Issue submission.</span>
+            <span class="lang-ja">認証付きHTTPSの<strong>本番Webサーバー</strong>として24時間常駐稼働。FastAPI API・チャットルーター・SQLite WALキュー・常駐ジョブワーカー・専用KVM実CNCシミュレータVMがV字パイプラインを決定論的に実行し、静的UIバンドルの配信とジョブ成果物の自動圧縮まで完結します（本番でのコード自動書換は一切禁止）。</span>
+            <span class="lang-en">Runs 24/7 as an authenticated HTTPS <strong>Production Web Server</strong> hosting the FastAPI API, chat router, SQLite WAL queue, persistent job worker, and KVM-isolated real CNC simulator VM. Executes the deterministic V-pipeline, serves the static UI bundle, and auto-compacts job artifacts with zero self-modifying code.</span>
+          </p>
+        </article>
+
+        <article class="layer-card layer-fe">
+          <div class="layer-header">
+            <span class="layer-badge badge-sky">
+              <span class="lang-ja">フロントエンド · ユーザーブラウザ UI</span>
+              <span class="lang-en">Frontend · User Browser UI</span>
+            </span>
+            <h3>
+              <span class="lang-ja">React / Vite / Three.js Web 3D ＆ 統合チャット画面</span>
+              <span class="lang-en">React / Vite / Three.js Web 3D &amp; Unified Chat SPA</span>
+            </h3>
+          </div>
+          <p>
+            <span class="lang-ja">PC・モバイルのブラウザ上で動作するクライアントSPA（ローカルインストール不要）。HTTPS経由でバックエンドAPIと通信し、<strong>STEP投入・機械／工具条件設定</strong>、<strong>実装済みの統合チャット（Q&amp;A・3D操作・要望送信）</strong>、および<strong>3D切削ライブ再生・品質ゲート結果確認</strong>を1画面で提供します。</span>
+            <span class="lang-en">Browser-native SPA running on desktop or mobile with zero local install. Communicates with the backend over HTTPS to provide <strong>STEP upload &amp; job setup</strong>, the <strong>implemented unified chat (Q&amp;A, 3D controls, improvement requests)</strong>, and <strong>live Web 3D cut playback &amp; gate inspection</strong> in one view.</span>
           </p>
         </article>
       </div>
