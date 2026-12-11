@@ -70,10 +70,10 @@
     <text x="1066" y="334" text-anchor="end" font-size="10.8" fill="#ccfbf1">24時間常駐・自動書換ゼロ（左斜辺：設計→NC分解 ／ 右斜辺：軌跡→形状実証）</text>
   </g>
 
-  <!-- ==================== VERTICAL ARROWS: GIT/CI <-> LAYER 1 ==================== -->
+  <!-- ==================== VERTICAL ARROWS: GIT/CI <-> PRODUCTION ==================== -->
   <g fill="none" stroke-width="1.9" stroke-linejoin="round">
-    <!-- Purple arrow: Operator Natural-Language Feedback Chat -> Git Issues (clean outer-left channel, zero crossing) -->
-    <path d="M36 588 H8 V304 H120 V279" stroke="#7c3aed" stroke-width="2.3" marker-end="url(#arr-purple)" />
+    <!-- Purple arrow: Unified NL Chatbox (System Improvement / Bug Fix) -> Git Issues (clean outer-left channel) -->
+    <path d="M36 538 H8 V304 H120 V279" stroke="#7c3aed" stroke-width="2.3" marker-end="url(#arr-purple)" />
 
     <!-- Blue Pull-CD arrows (Git/CI -> V Processing Stages, routed inside open V valley) -->
     <path d="M312 274 V386 H262" stroke="#2563eb" marker-end="url(#arr-blue)" />
@@ -92,10 +92,10 @@
     <path d="M796 445 H712 V279" stroke="#b91c1c" stroke-dasharray="5 4" marker-end="url(#arr-red)" />
   </g>
 
-  <!-- Callout pills in gap between Git/CI and Layer 1 -->
+  <!-- Callout pills in gap between Git/CI and Production -->
   <g font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif">
     <rect x="20" y="280" width="242" height="22" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3" />
-    <text x="141" y="295" text-anchor="middle" font-size="10.2" fill="#5b21b6" font-weight="700">↑ ①-a 自然言語の改善要望を Issue 起票</text>
+    <text x="141" y="295" text-anchor="middle" font-size="10.2" fill="#5b21b6" font-weight="700">↑ ①-a 自然言語の改修要望を Issue 起票</text>
 
     <rect x="272" y="280" width="222" height="22" rx="11" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" />
     <text x="383" y="295" text-anchor="middle" font-size="10.2" fill="#991b1b" font-weight="700">↑ ①-b ゲート不成立証跡を自動起票</text>
@@ -104,22 +104,23 @@
     <text x="914" y="295" text-anchor="middle" font-size="10.3" fill="#1d4ed8" font-weight="700">↓ ④ CI合格 main を Pull CD（自動ロールバック付）</text>
   </g>
 
-  <!-- ==================== V-MODEL PIPELINE & NL FEEDBACK NODES INSIDE LAYER 1 ==================== -->
+  <!-- ==================== V-MODEL PIPELINE & INTEGRATED NL CHATBOX INSIDE PRODUCTION ==================== -->
   <g font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif">
-    <!-- Active Feature: Natural-Language System Improvement Chat (Web 3D Studio) -->
-    <rect x="36" y="552" width="124" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
-    <text x="98" y="570" text-anchor="middle" font-size="10.3" fill="#5b21b6" font-weight="700">評価者・現場からの</text>
-    <text x="98" y="585" text-anchor="middle" font-size="10.6" fill="#4c1d95" font-weight="700">自然言語改善チャット</text>
-    <text x="98" y="601" text-anchor="middle" font-size="9.1" fill="#6d28d9">Web 3D 確認中の要望を</text>
-    <text x="98" y="614" text-anchor="middle" font-size="9.1" fill="#6d28d9">Issue 起票 → システム改修</text>
-
-    <!-- Planned non-invasive per-job policy switch -->
-    <rect x="36" y="476" width="118" height="66" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4" stroke-dasharray="5 3" />
-    <text x="95" y="492" text-anchor="middle" font-size="9.5" fill="#854d0e" font-weight="700">【将来拡張】</text>
-    <text x="95" y="506" text-anchor="middle" font-size="9.6" fill="#713f12" font-weight="700">自然言語・ジョブ別</text>
-    <text x="95" y="520" text-anchor="middle" font-size="9.6" fill="#713f12" font-weight="700">内部戦略切替</text>
-    <text x="95" y="534" text-anchor="middle" font-size="8.7" fill="#854d0e">コード非改変で動的選択</text>
-    <path d="M154 496 H164" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-amber)" />
+    <!-- Implemented Feature: Unified Natural-Language Chatbox (Live Q&A/Ops + System Improvement Intake) -->
+    <rect x="34" y="480" width="118" height="142" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.9" />
+    <rect x="34" y="480" width="118" height="22" rx="9" fill="#7c3aed" />
+    <rect x="34" y="494" width="118" height="8" fill="#7c3aed" />
+    <text x="93" y="495" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="700">統合チャット（実装済）</text>
+    <text x="93" y="517" text-anchor="middle" font-size="9.8" fill="#4c1d95" font-weight="700">自然言語アシスタント</text>
+    <line x1="42" y1="524" x2="144" y2="524" stroke="#ddd6fe" stroke-width="1" />
+    <text x="93" y="539" text-anchor="middle" font-size="9" fill="#92400e" font-weight="700">→ 非改変の操作・Q&amp;A</text>
+    <text x="93" y="552" text-anchor="middle" font-size="8.5" fill="#475569">3D表示・条件設定・</text>
+    <text x="93" y="564" text-anchor="middle" font-size="8.5" fill="#475569">確認付きジョブ再実行</text>
+    <line x1="42" y1="572" x2="144" y2="572" stroke="#ddd6fe" stroke-width="1" />
+    <text x="93" y="587" text-anchor="middle" font-size="9" fill="#5b21b6" font-weight="700">↑ 改修・不具合起票</text>
+    <text x="93" y="600" text-anchor="middle" font-size="8.5" fill="#475569">改善要望を Issue 起票</text>
+    <text x="93" y="612" text-anchor="middle" font-size="8.5" fill="#475569">→ AI開発環境へ連携</text>
+    <path d="M152 496 H165" fill="none" stroke="#ca8a04" stroke-width="2" marker-end="url(#arr-amber)" />
 
     <!-- Left Descent of V: Decomposition & Generation -->
     <polygon fill="#ecfdf5" stroke="#059669" stroke-width="1.7" points="48,362 266,362 254,410 36,410" />
@@ -189,16 +190,16 @@
     <path d="M836 528 L864 518" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)" />
     <path d="M930 468 V464" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)" />
     <path d="M930 420 V411" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)" />
-    <path d="M168 552 H160 V506 H165" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-slate)" />
+    <path d="M168 552 H162 V512 H165" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-slate)" />
 
-    <!-- Legend box in bottom-left of Layer 1 -->
-    <rect x="30" y="632" width="258" height="132" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
-    <text x="43" y="650" font-size="10.8" font-weight="700" fill="#0f172a">凡例・2系統の改善ルート</text>
-    <line x1="43" y1="657" x2="274" y2="657" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="43" y="673" font-size="10" fill="#065f46" font-weight="700">■ 緑：入出力　■ 青：処理　■ 橙：品質ゲート</text>
-    <text x="43" y="690" font-size="10" fill="#5b21b6" font-weight="700">↑ 紫実線：自然言語要望 → Issue → システム改修</text>
-    <text x="43" y="707" font-size="10" fill="#991b1b" font-weight="700">↑ 赤破線：ゲート不成立証跡 → Issue → 自動修復</text>
-    <text x="43" y="724" font-size="10" fill="#1d4ed8">↓ 青実線：CI合格リリースを Pull CD 配信</text>
-    <text x="43" y="741" font-size="9.5" fill="#854d0e">□ 黄破線：将来拡張（非改変でのジョブ別戦略切替）</text>
+    <!-- Legend box in bottom-left of Production Runtime -->
+    <rect x="24" y="632" width="268" height="132" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="36" y="650" font-size="10.8" font-weight="700" fill="#0f172a">凡例・改善＆操作ルート</text>
+    <line x1="36" y1="657" x2="280" y2="657" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="36" y="673" font-size="10" fill="#065f46" font-weight="700">■ 緑：入出力　■ 青：処理　■ 橙：品質ゲート</text>
+    <text x="36" y="690" font-size="10" fill="#5b21b6" font-weight="700">↑ 紫実線：自然言語要望 → Issue → システム改修</text>
+    <text x="36" y="707" font-size="10" fill="#991b1b" font-weight="700">↑ 赤破線：ゲート不成立証跡 → Issue → 自動修復</text>
+    <text x="36" y="724" font-size="10" fill="#1d4ed8">↓ 青実線：CI合格リリースを Pull CD 配信</text>
+    <text x="36" y="741" font-size="9.6" fill="#92400e">→ 黄実線：チャットからの非改変操作・Q&amp;A・再実行</text>
   </g>
 </svg>
