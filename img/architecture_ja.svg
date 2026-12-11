@@ -9,11 +9,11 @@
   <rect width="1100" height="786" rx="14" fill="#ffffff" />
 
   <g font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif">
-    <!-- ==================== LAYER 2 (TOP): AI Self-Improvement & Local Regression ==================== -->
+    <!-- ==================== TOP: AI Engineering & Auto-Improvement Environment ==================== -->
     <rect x="14" y="10" width="1072" height="122" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
     <rect x="14" y="10" width="1072" height="36" rx="12" fill="#1d4ed8"/>
     <rect x="14" y="34" width="1072" height="12" fill="#1d4ed8"/>
-    <text x="32" y="34" font-size="14" font-weight="700" fill="#ffffff">Layer 2（AI 自己改善 ＋ ローカル回帰 CI）：隔離開発ワークスペース</text>
+    <text x="32" y="34" font-size="14" font-weight="700" fill="#ffffff">AI 開発・改善環境（隔離ワークスペース ＋ ローカル回帰 CI）</text>
     <text x="1066" y="34" text-anchor="end" font-size="10.8" fill="#dbeafe">自然言語の改善要望・失敗証跡から自律改修（停止しても本番影響ゼロ）</text>
 
     <rect x="30" y="56" width="320" height="64" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
@@ -34,17 +34,17 @@
     <path d="M350 88 H381" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
     <path d="M714 88 H745" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
 
-    <!-- ==================== ARROWS: LAYER 2 <-> GIT/CI LAYER ==================== -->
+    <!-- ==================== ARROWS: AI DEV <-> GIT/CI HUB ==================== -->
     <path d="M180 168 V137" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arr-red)"/>
     <text x="194" y="155" font-size="10.8" font-weight="700" fill="#991b1b">② 自然言語要望・人間コメント・失敗証跡を取得</text>
     <path d="M920 132 V163" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
     <text x="906" y="155" text-anchor="end" font-size="10.8" font-weight="700" fill="#1e40af">③ 回帰合格後に隔離 worktree から PR 送出</text>
 
-    <!-- ==================== GIT / CI LAYER (MIDDLE): Canonical Hub ==================== -->
+    <!-- ==================== MIDDLE: Git / CI Governance & Release Hub ==================== -->
     <rect x="14" y="168" width="1072" height="106" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
     <rect x="14" y="168" width="1072" height="34" rx="12" fill="#0f172a"/>
     <rect x="14" y="190" width="1072" height="12" fill="#0f172a"/>
-    <text x="32" y="190" font-size="14" font-weight="700" fill="#ffffff">Git / CI Layer：要求受付（自然言語要望＋失敗証跡）・ガードレール・リリース正本</text>
+    <text x="32" y="190" font-size="14" font-weight="700" fill="#ffffff">Git / CI 審査・リリース基盤（要求受付・自動ガードレール・正本管理）</text>
     <text x="1066" y="190" text-anchor="end" font-size="10.8" fill="#cbd5e1">人間の統制点（Issue 優先度・自然言語指示・Close）と機械的審査</text>
 
     <rect x="30" y="210" width="332" height="54" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
@@ -57,16 +57,16 @@
 
     <rect x="738" y="210" width="330" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
     <text x="903" y="229" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e40af">PR → 全CI緑で自動マージ（Fixes #N）</text>
-    <text x="903" y="246" text-anchor="middle" font-size="10.4" fill="#334155">検証済み main のみを Layer 1 の各段階へ Pull CD 配信</text>
+    <text x="903" y="246" text-anchor="middle" font-size="10.4" fill="#334155">検証済み main のみを本番稼働環境の各段階へ Pull CD 配信</text>
 
     <path d="M362 237 H379" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
     <path d="M716 237 H733" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-    <!-- ==================== LAYER 1 (BOTTOM): Deterministic V-Model Pipeline ==================== -->
+    <!-- ==================== BOTTOM: Production Runtime (Deterministic V-Model Pipeline) ==================== -->
     <rect x="14" y="310" width="1072" height="466" rx="12" fill="#f0fdf4" stroke="#0f766e" stroke-width="2.2"/>
     <rect x="14" y="310" width="1072" height="38" rx="12" fill="#0f766e"/>
     <rect x="14" y="336" width="1072" height="12" fill="#0f766e"/>
-    <text x="32" y="334" font-size="14" font-weight="700" fill="#ffffff">Layer 1（Production）：V字の加工生成・実シム検証ランタイム</text>
+    <text x="32" y="334" font-size="14" font-weight="700" fill="#ffffff">本番稼働環境（V字の加工ジョブ生成・実シム検証ランタイム）</text>
     <text x="1066" y="334" text-anchor="end" font-size="10.8" fill="#ccfbf1">24時間常駐・自動書換ゼロ（左斜辺：設計→NC分解 ／ 右斜辺：軌跡→形状実証）</text>
   </g>
 

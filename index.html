@@ -29,8 +29,8 @@
         <span class="lang-en">I/O Standards</span>
       </a>
       <a href="#three-layer" id="nav-layers">
-        <span class="lang-ja">3層自己改善ループ</span>
-        <span class="lang-en">3-Layer Loop</span>
+        <span class="lang-ja">全体アーキテクチャ</span>
+        <span class="lang-en">Architecture</span>
       </a>
       <a href="#capp-cam" id="nav-capp">
         <span class="lang-ja">工程計画・独自CAM</span>
@@ -66,14 +66,14 @@
         <span class="lang-en">Self-Improving Autonomous CNC Job Generation<br><span class="h1-sub">Rapid, Flexible Software Evolution Driven by Feedback &amp; Digital-Twin Gates</span></span>
       </h1>
       <p class="hero-lead">
-        <span class="lang-ja">3D CAD（STEP ISO 10303-242）から<strong>工程計画（CAPP）・独自 Open CASCADE CAM・実CNCシミュレータ軌跡捕捉・OpenVDB定量品質ゲート</strong>までを一気通貫で自動実行。本番実行層とAI開発層をGit/CIで分離することで、<strong>現場からの自然言語要望や不成立証跡を受けて高速・柔軟に機能追加・改修しつつ、実シム回帰検証でデグレードを防ぐ</strong>ソフトウェア開発アーキテクチャです。</span>
+        <span class="lang-ja">3D CAD（STEP ISO 10303-242）から<strong>工程計画（CAPP）・独自 Open CASCADE CAM・実CNCシミュレータ軌跡捕捉・OpenVDB定量品質ゲート</strong>までを一気通貫で自動実行。本番稼働環境とAI開発環境をGit/CIで分離することで、<strong>現場からの自然言語要望や不成立証跡を受けて高速・柔軟に機能追加・改修しつつ、実シム回帰検証でデグレードを防ぐ</strong>ソフトウェア開発アーキテクチャです。</span>
         <span class="lang-en">An end-to-end architecture automating <strong>process planning (CAPP), custom Open CASCADE CAM, real CNC simulator trajectory capture, and OpenVDB volumetric quality gates</strong> from STEP AP242—decoupling production runtime from an AI/CI engineering loop so <strong>new operator requirements and fixes ship rapidly without regressions</strong>.</span>
       </p>
 
       <div class="hero-actions">
         <a href="#three-layer" class="btn btn-primary" id="cta-explore-arch">
-          <span class="lang-ja">3層自己改善アーキテクチャを見る</span>
-          <span class="lang-en">Explore 3-Layer Evolution Loop</span>
+          <span class="lang-ja">全体アーキテクチャを見る</span>
+          <span class="lang-en">Explore System Architecture</span>
         </a>
         <a href="#verification" class="btn btn-secondary" id="cta-explore-gates">
           <span class="lang-ja">実シム検証・品質ゲートを見る</span>
@@ -115,8 +115,8 @@
             <span class="lang-en">Safe Delivery</span>
           </dt>
           <dd>
-            <span class="lang-ja">Layer 1 / Git・CI / Layer 2 分離</span>
-            <span class="lang-en">3-Layer Git Pull CD + Rollback</span>
+            <span class="lang-ja">本番稼働 ／ Git・CI ／ AI開発 を分離</span>
+            <span class="lang-en">Production / Git CI / AI Dev Split</span>
           </dd>
         </div>
       </dl>
@@ -288,50 +288,56 @@
     </div>
   </section>
 
-  <!-- ==================== 2. 3-LAYER ARCHITECTURE ==================== -->
+  <!-- ==================== 2. SYSTEM ARCHITECTURE ==================== -->
   <section id="three-layer" class="section section-alt">
     <div class="container">
       <div class="section-header">
         <span class="section-num">02</span>
         <div>
           <h2>
-            <span class="lang-ja">全体アーキテクチャ：Layer 1 ／ Git・CI ／ Layer 2 の3層分離</span>
-            <span class="lang-en">3-Layer Architecture: Production Runtime, Git/CI Hub &amp; AI Evolution</span>
+            <span class="lang-ja">全体アーキテクチャ：本番稼働・Git/CI審査・AI開発の分離構成</span>
+            <span class="lang-en">System Architecture: Production, Git/CI Governance &amp; AI Engineering</span>
           </h2>
           <p class="section-sub">
-            <span class="lang-ja">本番ランタイムの安定性（決定論的実行・コード自動書換ゼロ）を守りながら、<strong>① 品質ゲートの不成立証跡からの自動修復</strong>と、<strong>② 人間の自然言語による改善要望（Web 3D チャット／Issue コメント）からの機能追加・アルゴリズム改善</strong>の2系統でソフトウェア自体を継続進化させます。</span>
+            <span class="lang-ja">本番稼働環境の安定性（決定論的実行・コード自動書換ゼロ）を守りながら、<strong>① 品質ゲートの不成立証跡からの自動修復</strong>と、<strong>② 人間の自然言語による改善要望（Web 3D チャット／Issue コメント）からの機能追加・アルゴリズム改善</strong>の2系統でソフトウェア自体を高速・柔軟に進化させます。</span>
             <span class="lang-en">Preserves deterministic 24/7 job execution (zero self-modifying code in production) while continuously evolving the software via two triggers: <strong>(1) automatic gate-failure traces</strong> and <strong>(2) natural-language improvement requests from operators and engineers</strong>.</span>
           </p>
         </div>
       </div>
 
       <figure class="diagram-card">
-        <img src="img/architecture_ja.svg" alt="図1：3層分離とV字パイプライン・自然言語／失敗証跡からの自己改善ループ（上：Layer 2 ／ 中：Git・CI ／ 下：Layer 1）" class="diagram-img lang-ja">
-        <img src="img/architecture_en.svg" alt="Fig. 1: 3-Layer Separation, V-Model Pipeline & Dual Self-Improvement Loop (Natural-Language Requests + Gate Failure Traces)" class="diagram-img lang-en">
+        <img src="img/architecture_ja.svg" alt="図1：本番稼働環境・Git/CI審査基盤・AI開発環境の分離とV字パイプライン" class="diagram-img lang-ja">
+        <img src="img/architecture_en.svg" alt="Fig. 1: Separation of Production Runtime, Git/CI Governance Hub, and AI Engineering Workspace with V-Model Pipeline" class="diagram-img lang-en">
         <figcaption>
-          <span class="lang-ja"><strong>図1：3層分離とV字パイプライン・2系統の自己改善ループ</strong> — V字の左斜辺で設計形状から工程計画・NCへ分解し、最下部の実CNCシミュレータ実行を経て、右斜辺で実捕捉軌跡から3D形状再構成・公差／効率 η を実証します。橙ゲートの不成立証跡（赤破線）だけでなく、<strong>評価者・現場からの自然言語の改善要望チャット（左下の紫実線）も Git Issue へ起票され、Layer 2 がコード改修・実シム回帰検証を行って Pull CD でシステムを更新</strong>します。</span>
-          <span class="lang-en"><strong>Fig. 1: 3-Layer Separation, V-Model Pipeline &amp; Dual Improvement Loop</strong> — The V-pipeline decomposes CAD into CAPP/CAM (left arm), runs the isolated real CNC simulator (apex), and verifies 3D tolerances &amp; efficiency η (right arm). Alongside orange gate failure traces (red dashed), <strong>natural-language improvement requests from Web 3D review chat (purple solid) file Git Issues so Layer 2 upgrades the codebase, passes real-simulator CI, and ships via Pull CD</strong>.</span>
+          <span class="lang-ja"><strong>図1：本番稼働環境・Git/CI審査基盤・AI開発環境の分離とV字パイプライン</strong> — 下段の<strong>本番稼働環境</strong>では、V字の左斜辺で設計形状から工程計画・NCへ分解し、最下部の実CNCシミュレータ実行を経て、右斜辺で実捕捉軌跡から3D形状再構成・公差／効率 η を実証します。橙ゲートの不成立証跡（赤破線）だけでなく、<strong>評価者・現場からの自然言語の改善要望チャット（左下の紫実線）も Git Issue へ起票され、上段のAI開発・改善環境がコード改修・実シム回帰検証を行って Pull CD でシステムを更新</strong>します。</span>
+          <span class="lang-en"><strong>Fig. 1: Separation of Production Runtime, Git/CI Hub &amp; AI Engineering Workspace</strong> — Inside the bottom <strong>Production Runtime</strong>, the V-pipeline decomposes CAD into CAPP/CAM (left arm), runs the isolated real CNC simulator (apex), and verifies 3D tolerances &amp; efficiency η (right arm). Alongside orange gate failure traces (red dashed), <strong>natural-language improvement requests from Web 3D review chat (purple solid) file Git Issues so the top AI Engineering Workspace upgrades the codebase, passes real-simulator CI, and ships via Pull CD</strong>.</span>
         </figcaption>
       </figure>
 
       <div class="layer-cards">
         <article class="layer-card layer-2">
           <div class="layer-header">
-            <span class="layer-badge badge-blue">Layer 2 · AI + CI (Top)</span>
+            <span class="layer-badge badge-blue">
+              <span class="lang-ja">上段 · AI 開発・改善環境</span>
+              <span class="lang-en">Top · AI Engineering Workspace</span>
+            </span>
             <h3>
               <span class="lang-ja">自然言語要望＆失敗証跡からの隔離改修・回帰検証</span>
               <span class="lang-en">NL- &amp; Trace-Driven AI Upgrade + Simulator CI</span>
             </h3>
           </div>
           <p>
-            <span class="lang-ja"><strong>自然言語で書かれた改善要望・人間コメント</strong>およびゲート不成立証跡を受領し、隔離worktree上で該当段階（CAPP／CAM／UI／検証器）の機能追加・コード改修を実施。単体テスト・到達分割回帰に加え、<strong>CAM変更時は実CNCシミュレータ完走・品質ゲート合格を必須化</strong>し、全CI合格後にPull CD配信します。</span>
-            <span class="lang-en">Ingests <strong>natural-language improvement requests, human Issue comments</strong>, and gate failure traces into an isolated git worktree to upgrade CAPP/CAM/UI code. Enforces unit tests, reach regression, and <strong>mandatory real CNC simulator verification for CAM edits</strong> before Pull CD.</span>
+            <span class="lang-ja"><strong>自然言語で書かれた改善要望・人間コメント</strong>およびゲート不成立証跡を受領し、隔離worktree上で該当段階（CAPP／CAM／UI／検証器）の機能追加・コード改修を実施。単体テスト・到達分割回帰に加え、<strong>CAM変更時は実CNCシミュレータ完走・品質ゲート合格を必須化</strong>し、全CI合格後に本番稼働環境へPull CD配信します。</span>
+            <span class="lang-en">Ingests <strong>natural-language improvement requests, human Issue comments</strong>, and gate failure traces into an isolated git worktree to upgrade CAPP/CAM/UI code. Enforces unit tests, reach regression, and <strong>mandatory real CNC simulator verification for CAM edits</strong> before shipping via Pull CD.</span>
           </p>
         </article>
 
         <article class="layer-card layer-git">
           <div class="layer-header">
-            <span class="layer-badge badge-slate">Git &amp; CI Layer (Middle)</span>
+            <span class="layer-badge badge-slate">
+              <span class="lang-ja">中段 · Git / CI 審査・リリース基盤</span>
+              <span class="lang-en">Middle · Git / CI Governance Hub</span>
+            </span>
             <h3>
               <span class="lang-ja">自然言語要望・証跡の受付正本＆自動ガードレール</span>
               <span class="lang-en">Canonical NL / Trace Intake &amp; Automated Guardrails</span>
@@ -345,7 +351,10 @@
 
         <article class="layer-card layer-1">
           <div class="layer-header">
-            <span class="layer-badge badge-teal">Layer 1 · Production (Bottom)</span>
+            <span class="layer-badge badge-teal">
+              <span class="lang-ja">下段 · 本番稼働環境</span>
+              <span class="lang-en">Bottom · Production Runtime</span>
+            </span>
             <h3>
               <span class="lang-ja">決定論的V字加工ランタイム＋3D確認・要望チャット</span>
               <span class="lang-en">Deterministic V-Pipeline + Web 3D Review Chat</span>
@@ -653,8 +662,8 @@
               <span class="lang-en">Non-Invasive Natural-Language Policy &amp; Strategy Switching</span>
             </h4>
             <p>
-              <span class="lang-ja">Layer 1の本番コードを一切書き換えることなく、現場オペレータの自然言語指示（優先基準面、クランプ回避、時間／面品位バランス等）やワーク特性から内部の工程戦略パラメータを構造化選択し、直列品質ゲートで安全性を100%担保する仕組み。</span>
-              <span class="lang-en">Translating operator intent (datum priorities, clamping constraints, finish-vs-speed trade-offs) into structured CAPP strategy parameters inside Layer 1—without modifying source code, while still enforcing every deterministic quality gate.</span>
+              <span class="lang-ja">本番稼働環境のソースコードを一切書き換えることなく、現場オペレータの自然言語指示（優先基準面、クランプ回避、時間／面品位バランス等）やワーク特性から内部の工程戦略パラメータを構造化選択し、直列品質ゲートで安全性を100%担保する仕組み。</span>
+              <span class="lang-en">Translating operator intent (datum priorities, clamping constraints, finish-vs-speed trade-offs) into structured CAPP strategy parameters inside the production runtime—without modifying source code, while still enforcing every deterministic quality gate.</span>
             </p>
           </div>
           <div>
