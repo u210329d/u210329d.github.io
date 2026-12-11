@@ -62,12 +62,12 @@
     <path d="M362 237 H379" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
     <path d="M716 237 H733" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-    <!-- ==================== BOTTOM: Production Runtime (Deterministic V-Model Pipeline) ==================== -->
+    <!-- ==================== BOTTOM: Production Web Server (Deterministic V-Model Pipeline) ==================== -->
     <rect x="14" y="310" width="1072" height="466" rx="12" fill="#f0fdf4" stroke="#0f766e" stroke-width="2.2"/>
     <rect x="14" y="310" width="1072" height="38" rx="12" fill="#0f766e"/>
     <rect x="14" y="336" width="1072" height="12" fill="#0f766e"/>
-    <text x="32" y="334" font-size="14" font-weight="700" fill="#ffffff">本番稼働環境（V字の加工ジョブ生成・実シム検証ランタイム）</text>
-    <text x="1066" y="334" text-anchor="end" font-size="10.8" fill="#ccfbf1">24時間常駐・自動書換ゼロ（左斜辺：設計→NC分解 ／ 右斜辺：軌跡→形状実証）</text>
+    <text x="32" y="334" font-size="14" font-weight="700" fill="#ffffff">本番稼働環境：Web サーバー（Web 3D UI ＋ V字加工・実シム検証）</text>
+    <text x="1066" y="334" text-anchor="end" font-size="10.8" fill="#ccfbf1">24時間HTTPS常駐・ブラウザ操作対応・自動書換ゼロ</text>
   </g>
 
   <!-- ==================== VERTICAL ARROWS: GIT/CI <-> PRODUCTION ==================== -->
