@@ -309,8 +309,8 @@
         <img src="img/architecture_ja.svg" alt="図1：本番稼働環境・Git/CI審査基盤・AI開発環境の分離とV字パイプライン" class="diagram-img lang-ja">
         <img src="img/architecture_en.svg" alt="Fig. 1: Separation of Production Runtime, Git/CI Governance Hub, and AI Engineering Workspace with V-Model Pipeline" class="diagram-img lang-en">
         <figcaption>
-          <span class="lang-ja"><strong>図1：本番稼働環境・Git/CI審査基盤・AI開発環境の分離とV字パイプライン</strong> — 下段の<strong>本番稼働環境</strong>では、V字の左斜辺で設計形状から工程計画・NCへ分解し、最下部の実CNCシミュレータ実行を経て、右斜辺で実捕捉軌跡から3D形状再構成・公差／効率 η を実証します。橙ゲートの不成立証跡（赤破線）だけでなく、<strong>評価者・現場からの自然言語の改善要望チャット（左下の紫実線）も Git Issue へ起票され、上段のAI開発・改善環境がコード改修・実シム回帰検証を行って Pull CD でシステムを更新</strong>します。</span>
-          <span class="lang-en"><strong>Fig. 1: Separation of Production Runtime, Git/CI Hub &amp; AI Engineering Workspace</strong> — Inside the bottom <strong>Production Runtime</strong>, the V-pipeline decomposes CAD into CAPP/CAM (left arm), runs the isolated real CNC simulator (apex), and verifies 3D tolerances &amp; efficiency η (right arm). Alongside orange gate failure traces (red dashed), <strong>natural-language improvement requests from Web 3D review chat (purple solid) file Git Issues so the top AI Engineering Workspace upgrades the codebase, passes real-simulator CI, and ships via Pull CD</strong>.</span>
+          <span class="lang-ja"><strong>図1：本番稼働環境・Git/CI審査基盤・AI開発環境の分離とV字パイプライン</strong> — 下段の<strong>本番稼働環境</strong>では、V字の左斜辺で設計形状から工程計画・NCへ分解し、最下部の実CNCシミュレータ実行を経て、右斜辺で実捕捉軌跡から3D形状再構成・公差／効率 η を実証します。実装済みの<strong>統合チャット（自然言語アシスタント）</strong>は、質問応答・3D画面操作・条件入力・確認付きジョブ再実行をコード非改変で即時処理する一方、機能追加や不具合修正の要望は Git Issue へ起票して上段のAI開発・改善環境へ連携します。</span>
+          <span class="lang-en"><strong>Fig. 1: Separation of Production Runtime, Git/CI Hub &amp; AI Engineering Workspace</strong> — Inside the bottom <strong>Production Runtime</strong>, the V-pipeline decomposes CAD into CAPP/CAM (left arm), runs the isolated real CNC simulator (apex), and verifies 3D tolerances &amp; efficiency η (right arm). The implemented <strong>Unified Natural-Language Chat</strong> handles live Q&amp;A, 3D viewport control, parameter prefill, and confirmed job re-runs without touching code, while routing feature/fix requests to Git Issues for AI Engineering upgrades.</span>
         </figcaption>
       </figure>
 
@@ -344,8 +344,8 @@
             </h3>
           </div>
           <p>
-            <span class="lang-ja">Web 3D Studio上の<strong>自然言語改善チャット要望</strong>とゲート不成立証跡を重複なくIssueへ自動起票。人間は自然言語のコメント指示・優先度変更・却下（Close）で大局を統制し、PRには「保護パス変更禁止・自前Gコードパーサー禁止・テストskip禁止」の機械的ガードレールを強制します。</span>
-            <span class="lang-en">Consolidates <strong>natural-language chat requests from Web 3D review</strong> and gate failure traces into de-duplicated Git Issues where humans steer via plain-language comments, priorities, or close actions, backed by strict automated PR guardrails.</span>
+            <span class="lang-ja">統合チャットからの<strong>システム改善・不具合修正要望</strong>（質問や通常操作はIssue化せず即時応答）とゲート不成立証跡を重複なくIssueへ自動起票。人間は自然言語のコメント指示・優先度変更・却下（Close）で大局を統制し、PRには自動ガードレールを強制します。</span>
+            <span class="lang-en">Consolidates <strong>code-improvement &amp; bug-fix requests from the unified chat</strong> (while Q&amp;A and live UI actions stay Issue-free) and gate failure traces into de-duplicated Git Issues governed by human comments and automated PR guardrails.</span>
           </p>
         </article>
 
@@ -356,13 +356,13 @@
               <span class="lang-en">Bottom · Production Runtime</span>
             </span>
             <h3>
-              <span class="lang-ja">決定論的V字加工ランタイム＋3D確認・要望チャット</span>
-              <span class="lang-en">Deterministic V-Pipeline + Web 3D Review Chat</span>
+              <span class="lang-ja">決定論的V字加工ランタイム＋実装済み統合チャット</span>
+              <span class="lang-en">Deterministic V-Pipeline + Live Unified NL Chat</span>
             </h3>
           </div>
           <p>
-            <span class="lang-ja">固定リリースのみで24時間常駐稼働し、本番環境上での直接コード書き換えを一切禁止。V字パイプライン（STEP投入→CAPP→OCC CAM→LinuxCNC-sim捕捉→OpenVDB品質ゲート）を再現性100%で実行しつつ、評価者が3D切削結果を見ながら<strong>自然言語で改善要望を送れるチャット窓口</strong>を備えます。</span>
-            <span class="lang-en">Runs pinned releases 24/7 with direct code self-modification disabled. Executes the V-model pipeline with 100% reproducibility while providing a <strong>Web 3D review &amp; natural-language feedback chat</strong> so operators can request system improvements directly alongside simulation results.</span>
+            <span class="lang-ja">固定リリースのみで24時間常駐稼働し、本番環境上での直接コード書き換えを一切禁止。V字パイプラインを再現性100%で実行しつつ、<strong>実装済みの統合チャット（自然言語アシスタント）</strong>により、ライブ状態を参照したQ&amp;A・3D表示操作・条件プリフィル・確認付き再実行と、ワンクリックでの改修Issue起票を1つの窓口で提供します。</span>
+            <span class="lang-en">Runs pinned releases 24/7 with direct code self-modification disabled. Executes the V-model pipeline deterministically alongside an <strong>implemented unified natural-language chatbox</strong> that supports live state Q&amp;A, 3D viewport/form actions, confirmed job re-runs, and one-click improvement Issue submission.</span>
           </p>
         </article>
       </div>
@@ -658,22 +658,22 @@
         <div class="roadmap-cols">
           <div>
             <h4>
-              <span class="lang-ja">非改変AIによる自然言語ポリシー・動的戦略切替</span>
-              <span class="lang-en">Non-Invasive Natural-Language Policy &amp; Strategy Switching</span>
+              <span class="lang-ja">実機バックアップ・外部I/Oからのデジタルツイン自動構築</span>
+              <span class="lang-en">Automated Digital-Twin Bring-Up from Machine Backups &amp; I/O</span>
             </h4>
             <p>
-              <span class="lang-ja">本番稼働環境のソースコードを一切書き換えることなく、現場オペレータの自然言語指示（優先基準面、クランプ回避、時間／面品位バランス等）やワーク特性から内部の工程戦略パラメータを構造化選択し、直列品質ゲートで安全性を100%担保する仕組み。</span>
-              <span class="lang-en">Translating operator intent (datum priorities, clamping constraints, finish-vs-speed trade-offs) into structured CAPP strategy parameters inside the production runtime—without modifying source code, while still enforcing every deterministic quality gate.</span>
+              <span class="lang-ja">工場ごとの機械モデル・工具カタログをソフトウェア本体から疎結合に管理するサイトデータ基盤をさらに拡充し、既設実機のバックアップデータと外部I/O挙動から実機相当の検証環境を最小工数で立ち上げる標準パイプラインを整備。</span>
+              <span class="lang-en">Expanding decoupled site-data management for factory machines and tool catalogs into a standardized bring-up pipeline that builds accurate digital twins directly from real machine backups and measured external I/O behavior.</span>
             </p>
           </div>
           <div>
             <h4>
-              <span class="lang-ja">実機バックアップからのツイン自動構築と物理・機上計測ループ</span>
-              <span class="lang-en">Automated Twin Bring-Up, Roughness Allowance &amp; On-Machine Probing</span>
+              <span class="lang-ja">仕上げ代逆算・機上計測プロービングとの閉ループ連携</span>
+              <span class="lang-en">Roughness Allowance Derivation &amp; On-Machine Probing Loop</span>
             </h4>
             <p>
-              <span class="lang-ja">要求面粗さ（Ra）からの理論仕上げ代 δ の自動逆算付与、機上計測プロービングプログラムの自動生成と座標系更新、および既設実機のバックアップ・外部I/O挙動からデジタルツインを最小工数で立ち上げる標準パイプラインの拡張。</span>
-              <span class="lang-en">Analytical finishing-stock δ derivation from target Ra roughness, automated on-machine probing cycles, and streamlined digital-twin bring-up directly from real machine backups and measured I/O behavior.</span>
+              <span class="lang-ja">要求面粗さ（Ra）からの理論仕上げ代 δ の自動逆算付与、機上計測プロービングプログラムの自動生成と座標系更新、および実加工後の計測結果をデジタルツイン側へ還流するフィードバックループの統合。</span>
+              <span class="lang-en">Analytical finishing-stock δ derivation from target Ra roughness, automated on-machine probing cycles with work-offset updates, and closed-loop feedback from physical part inspection back into the digital twin.</span>
             </p>
           </div>
         </div>
