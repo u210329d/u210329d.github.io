@@ -494,7 +494,7 @@ html[data-lang="en"] .lang-ja {
 /* ==================== LAYER CARDS ==================== */
 .layer-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -529,6 +529,11 @@ html[data-lang="en"] .lang-ja {
 .badge-blue {
   background: var(--blue-soft);
   color: var(--blue);
+}
+
+.badge-sky {
+  background: #e0f2fe;
+  color: #0369a1;
 }
 
 .layer-card h3 {
