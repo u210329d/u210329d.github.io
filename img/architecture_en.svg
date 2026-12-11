@@ -9,11 +9,11 @@
   <rect width="1100" height="786" rx="14" fill="#ffffff" />
 
   <g font-family="Inter, Segoe UI, system-ui, sans-serif">
-    <!-- ==================== LAYER 2 (TOP): AI Self-Improvement & Local Regression ==================== -->
+    <!-- ==================== TOP: AI Engineering Workspace ==================== -->
     <rect x="14" y="10" width="1072" height="122" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
     <rect x="14" y="10" width="1072" height="36" rx="12" fill="#1d4ed8"/>
     <rect x="14" y="34" width="1072" height="12" fill="#1d4ed8"/>
-    <text x="32" y="34" font-size="13.5" font-weight="700" fill="#ffffff">Layer 2 (AI Self-Improvement + Regression CI): Isolated Workspace</text>
+    <text x="32" y="34" font-size="13.5" font-weight="700" fill="#ffffff">AI Engineering Workspace (Isolated Dev + Local Regression CI)</text>
     <text x="1066" y="34" text-anchor="end" font-size="10.4" fill="#dbeafe">Evolves code from natural-language requests &amp; gate traces (offline-safe)</text>
 
     <rect x="30" y="56" width="320" height="64" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
@@ -34,17 +34,17 @@
     <path d="M350 88 H381" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
     <path d="M714 88 H745" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
 
-    <!-- ==================== ARROWS: LAYER 2 <-> GIT/CI LAYER ==================== -->
+    <!-- ==================== ARROWS: AI DEV <-> GIT/CI HUB ==================== -->
     <path d="M180 168 V137" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arr-red)"/>
     <text x="194" y="155" font-size="10.5" font-weight="700" fill="#991b1b">2. Pull NL requests, human comments &amp; JSON failure traces</text>
     <path d="M920 132 V163" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
     <text x="906" y="155" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e40af">3. Open PR from isolated worktree after green regression</text>
 
-    <!-- ==================== GIT / CI LAYER (MIDDLE): Canonical Hub ==================== -->
+    <!-- ==================== MIDDLE: Git & CI Governance Hub ==================== -->
     <rect x="14" y="168" width="1072" height="106" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
     <rect x="14" y="168" width="1072" height="34" rx="12" fill="#0f172a"/>
     <rect x="14" y="190" width="1072" height="12" fill="#0f172a"/>
-    <text x="32" y="190" font-size="13.4" font-weight="700" fill="#ffffff">Git / CI Layer: Canonical Intake (NL Requests + Traces), Guardrails &amp; Release Hub</text>
+    <text x="32" y="190" font-size="13.4" font-weight="700" fill="#ffffff">Git / CI Governance &amp; Release Hub (Intake, Guardrails &amp; Release Control)</text>
     <text x="1066" y="190" text-anchor="end" font-size="10.4" fill="#cbd5e1">Human control point (NL instructions, priority &amp; close) + PR gates</text>
 
     <rect x="30" y="210" width="332" height="54" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
@@ -57,16 +57,16 @@
 
     <rect x="738" y="210" width="330" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
     <text x="903" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">PR → All-Green CI Auto-Merge (Fixes #N)</text>
-    <text x="903" y="246" text-anchor="middle" font-size="10.2" fill="#334155">Delivers verified main commits to Layer 1 via Pull CD</text>
+    <text x="903" y="246" text-anchor="middle" font-size="10.2" fill="#334155">Delivers verified main commits to Production via Pull CD</text>
 
     <path d="M362 237 H379" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
     <path d="M716 237 H733" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-    <!-- ==================== LAYER 1 (BOTTOM): Deterministic V-Model Pipeline ==================== -->
+    <!-- ==================== BOTTOM: Production Runtime ==================== -->
     <rect x="14" y="310" width="1072" height="466" rx="12" fill="#f0fdf4" stroke="#0f766e" stroke-width="2.2"/>
     <rect x="14" y="310" width="1072" height="38" rx="12" fill="#0f766e"/>
     <rect x="14" y="336" width="1072" height="12" fill="#0f766e"/>
-    <text x="32" y="334" font-size="13.5" font-weight="700" fill="#ffffff">Layer 1 (Production): V-Model Machining &amp; Verification Runtime</text>
+    <text x="32" y="334" font-size="13.5" font-weight="700" fill="#ffffff">Production Runtime (V-Model Machining &amp; Verification Engine)</text>
     <text x="1066" y="334" text-anchor="end" font-size="10.4" fill="#ccfbf1">24/7 · Zero Rewrite (Left V: Design → NC · Right V: Trace → 3D Proof)</text>
   </g>
 
